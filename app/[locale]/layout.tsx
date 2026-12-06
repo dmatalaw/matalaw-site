@@ -1,0 +1,72 @@
+import type { Metadata, Viewport } from 'next';
+import { notFound } from 'next/navigation';
+import { preload } from 'react-dom';
+import { isLocale, localeMeta, locales } from '@/lib/i18n/config';
+import { getUi } from '@/lib/content';
+import { previewMode } from '@/lib/content/mode';
+import { siteUrl } from '@/lib/seo/site-url';
+import { Header } from '@/components/layout/Header';
+import { Footer } from '@/components/layout/Footer';
+import { AnalyticsListener } from '@/components/layout/AnalyticsListener';
+import '@/styles/tokens.css';
+import '@/styles/base.css';
+import '@/styles/components.css';
+
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return locales.map((locale) => ({ locale }));
+}
+
+export async function generateMetadata({ params }: LayoutProps<'/[locale]'>): Promise<Metadata> {
+  const { locale } = await params;
+  if (!isLocale(locale)) return {};
+  const ui = getUi(locale);
+  return {
+    metadataBase: new URL(siteUrl),
+    title: { default: ui.meta.siteTitle, template: '%s' },
+    description: ui.meta.siteDescription,
+    applicationName: 'MataLaw',
+    formatDetection: { telephone: false, email: false, address: false },
+  };
+}
+
+export const viewport: Viewport = {
+  themeColor: '#0c1a2e',
+  width: 'device-width',
+  initialScale: 1,
+};
+
+export default async function LocaleLayout({ children, params }: LayoutProps<'/[locale]'>) {
+  const { locale } = await params;
+  if (!isLocale(locale)) notFound();
+  const ui = getUi(locale);
+  const meta = localeMeta[locale];
+
+  preload(locale === 'he' ? '/fonts/heebo-hebrew-wght-normal.woff2' : '/fonts/heebo-latin-wght-normal.woff2', {
+    as: 'font',
+    type: 'font/woff2',
+    crossOrigin: 'anonymous',
+  });
+
+  return (
+    <html lang={meta.htmlLang} dir={meta.dir}>
+      <body>
+        <a href="#main" className="skip-link">
+          {ui.common.skipToContent}
+        </a>
+        {previewMode && (
+          <div className="preview-banner" role="note">
+            {ui.common.previewBanner}
+          </div>
+        )}
+        <Header locale={locale} />
+        <main id="main" tabIndex={-1}>
+          {children}
+        </main>
+        <Footer locale={locale} />
+        <AnalyticsListener locale={locale} />
+      </body>
+    </html>
+  );
+}

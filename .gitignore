@@ -1,0 +1,10 @@
+node_modules/
+.next/
+out/
+.env
+.env.local
+.env.*.local
+.outbox/
+qa-report/
+*.tsbuildinfo
+next-env.d.ts

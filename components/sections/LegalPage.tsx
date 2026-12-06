@@ -1,0 +1,50 @@
+import type { Locale } from '@/lib/i18n/config';
+import { getLegal, getUi } from '@/lib/content';
+import type { LegalDocKey } from '@/content/types';
+import { PageHeader } from '@/components/sections/PageHeader';
+import { Pending } from '@/components/ui/Pending';
+import { site } from '@/content/site';
+import { MaybePending } from '@/components/ui/Pending';
+
+/** Renders a legal document. Drafts carry a visible "pending professional review" badge. */
+export function LegalPage({ locale, docKey }: { locale: Locale; docKey: LegalDocKey }) {
+  const ui = getUi(locale);
+  const doc = getLegal(locale, docKey);
+  return (
+    <>
+      <PageHeader
+        locale={locale}
+        crumbs={[{ label: doc.title }]}
+        title={doc.title}
+        lead={doc.intro}
+        meta={doc.status === 'draft' ? <span className="draft-badge">{ui.common.draftLabel}</span> : undefined}
+      />
+      <section className="section section--white">
+        <div className="container container--narrow">
+          <div className="prose">
+            {doc.sections.map((s) => (
+              <section key={s.heading} className="stack">
+                <h2>{s.heading}</h2>
+                {s.paragraphs.length > 1 && docKey === 'accessibility' ? (
+                  <ul>
+                    {s.paragraphs.map((p) => (
+                      <li key={p}>{p}</li>
+                    ))}
+                  </ul>
+                ) : (
+                  s.paragraphs.map((p) => <p key={p}>{p}</p>)
+                )}
+                {s.pendingNotes?.map((n) => <Pending key={n} locale={locale} note={n} />)}
+              </section>
+            ))}
+            {docKey === 'accessibility' && (
+              <MaybePending locale={locale} value={site.accessibilityCoordinator[locale]}>
+                {(v) => <p>{v}</p>}
+              </MaybePending>
+            )}
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}
