@@ -53,3 +53,17 @@ Put it behind nginx or Caddy for TLS, and keep it running with systemd, pm2 or D
 - **Monitoring:** use the host's uptime and error monitoring. The server logs only error codes (e.g. `[inquiry] delivery failed: EAUTH`), never form content.
 - **Updates:** run `npm audit` and `npm outdated` monthly. Apply Next.js security releases promptly.
 - **Admin accounts:** enable MFA on the hosting, DNS, Git and email accounts, and give each person only the access they need.
+
+## Option C: static preview on GitHub Pages (no working forms)
+
+```bash
+NEXT_PUBLIC_SITE_URL=https://<user>.github.io/<repo> NEXT_PUBLIC_BASE_PATH=/<repo> node scripts/build-static.mjs
+```
+
+This writes a fully static site to `out-static/`. Publish that folder (for example to a `gh-pages` branch) and point GitHub Pages at it. Static hosting has no server, so:
+
+- forms validate but show a "preview, not sent" notice
+- the Accept-Language redirect for `/` happens in the browser
+- security headers from `next.config.ts` don't apply, because GitHub Pages sets its own
+
+Use options A or B for the real production site.

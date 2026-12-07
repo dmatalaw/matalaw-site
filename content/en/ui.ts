@@ -282,6 +282,7 @@ export const ui: UI = {
     submitContact: 'Send inquiry',
     submitProposal: 'Send proposal request',
     submitting: 'Sending…',
+    staticNotice: 'This is a preview version of the site: the form does not send in this version. Your details were not sent or stored.',
     errorsSummary: 'The form could not be sent. Please correct the following fields:',
     errors: {
       required: 'This field is required.',

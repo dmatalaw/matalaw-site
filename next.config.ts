@@ -36,17 +36,28 @@ const securityHeaders = [
   ...(!isHttps ? [] : [{ key: 'Strict-Transport-Security', value: 'max-age=63072000; includeSubDomains; preload' }]),
 ];
 
+/**
+ * Static export (e.g. GitHub Pages): STATIC_EXPORT=1 with optional NEXT_PUBLIC_BASE_PATH.
+ * Built by scripts/build-static.mjs, which also removes the server-only parts (API, proxy).
+ */
+const isStatic = process.env.STATIC_EXPORT === '1';
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH || '';
+
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   reactStrictMode: true,
   images: { formats: ['image/avif', 'image/webp'] },
   experimental: { globalNotFound: true },
-  async headers() {
-    return [
-      { source: '/:path*', headers: securityHeaders },
-      { source: '/fonts/:path*', headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }] },
-    ];
-  },
+  ...(isStatic
+    ? { output: 'export' as const, trailingSlash: true, basePath, images: { unoptimized: true } }
+    : { headers }),
 };
+
+async function headers() {
+  return [
+    { source: '/:path*', headers: securityHeaders },
+    { source: '/fonts/:path*', headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }] },
+  ];
+}
 
 export default nextConfig;

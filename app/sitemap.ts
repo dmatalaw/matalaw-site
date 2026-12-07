@@ -1,3 +1,4 @@
+export const dynamic = 'force-static';
 import type { MetadataRoute } from 'next';
 import { getAllPaths } from '@/lib/content';
 import { localeMeta, locales } from '@/lib/i18n/config';

@@ -43,7 +43,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<'/[
   const ui = getUi(locale);
   const meta = localeMeta[locale];
 
-  preload(locale === 'he' ? '/fonts/heebo-hebrew-wght-normal.woff2' : '/fonts/heebo-latin-wght-normal.woff2', {
+  preload(`${process.env.NEXT_PUBLIC_BASE_PATH ?? ''}/fonts/heebo-${locale === 'he' ? 'hebrew' : 'latin'}-wght-normal.woff2`, {
     as: 'font',
     type: 'font/woff2',
     crossOrigin: 'anonymous',

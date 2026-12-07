@@ -282,6 +282,7 @@ export const ui = {
     submitContact: 'שליחת פנייה',
     submitProposal: 'שליחת בקשה להצעה',
     submitting: 'שולח…',
+    staticNotice: 'זוהי גרסת תצוגה של האתר: הטופס אינו נשלח בגרסה זו. הפרטים שמילאתם לא נשלחו ולא נשמרו.',
     errorsSummary: 'לא ניתן לשלוח את הטופס. יש לתקן את השדות הבאים:',
     errors: {
       required: 'זהו שדה חובה.',

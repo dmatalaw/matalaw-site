@@ -14,8 +14,11 @@ import {
 import { track } from '@/lib/integrations/analytics';
 import { Icon } from '@/components/ui/Icon';
 
+/** Static hosting (no server): forms validate but do not send. Set at build time by scripts/build-static.mjs. */
+const STATIC_SITE = process.env.NEXT_PUBLIC_STATIC_SITE === 'true';
+
 type Values = Record<string, string | boolean>;
-type Status = { kind: 'idle' } | { kind: 'sending' } | { kind: 'success' } | { kind: 'error'; message: string };
+type Status = { kind: 'idle' } | { kind: 'sending' } | { kind: 'success' } | { kind: 'error'; message: string } | { kind: 'static' };
 
 interface Props {
   type: FormType;
@@ -49,6 +52,7 @@ export function InquiryForm({ type, locale, t, serviceOptions, privacyHref, newT
   const statusRef = useRef<HTMLDivElement>(null);
 
   const fetchToken = async () => {
+    if (STATIC_SITE) return;
     try {
       const res = await fetch('/api/form-token', { cache: 'no-store' });
       if (res.ok) token.current = ((await res.json()) as { token: string }).token;
@@ -87,6 +91,11 @@ export function InquiryForm({ type, locale, t, serviceOptions, privacyHref, newT
       return;
     }
     setErrors({});
+    if (STATIC_SITE) {
+      setStatus({ kind: 'static' });
+      requestAnimationFrame(() => statusRef.current?.focus());
+      return;
+    }
     setStatus({ kind: 'sending' });
     if (!token.current) await fetchToken();
 
@@ -355,6 +364,11 @@ export function InquiryForm({ type, locale, t, serviceOptions, privacyHref, newT
           <div className="alert alert--success" role="status" tabIndex={-1} ref={statusRef}>
             <p className="alert__title">{t.success.title}</p>
             <p>{t.success.body}</p>
+          </div>
+        )}
+        {status.kind === 'static' && (
+          <div className="alert alert--error" role="status" tabIndex={-1} ref={statusRef}>
+            <p>{t.staticNotice}</p>
           </div>
         )}
         {status.kind === 'error' && (

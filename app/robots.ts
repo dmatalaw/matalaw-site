@@ -1,3 +1,4 @@
+export const dynamic = 'force-static';
 import type { MetadataRoute } from 'next';
 import { previewMode } from '@/lib/content/mode';
 import { siteUrl } from '@/lib/seo/site-url';
