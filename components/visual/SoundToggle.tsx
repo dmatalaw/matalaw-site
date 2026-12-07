@@ -1,10 +1,10 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { SOUND_CHANGE_EVENT, isSoundOn, setSound } from '@/lib/visual/drop-sound';
+import { SOUND_CHANGE_EVENT, isSoundOn, setSound } from '@/lib/visual/network-sound';
 
 /**
- * Visible on/off switch for the water-drop sounds of the neural network. Sound is off by default;
+ * Visible on/off switch for the calm hum of the neural network. Sound is off by default;
  * browsers only allow audio after a user gesture, which this button provides.
  */
 export function SoundToggle({ labelOn, labelOff }: { labelOn: string; labelOff: string }) {

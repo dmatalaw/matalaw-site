@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from 'react';
 import type * as THREE from 'three';
-import { playDrop } from '@/lib/visual/drop-sound';
+import { playHum } from '@/lib/visual/network-sound';
 
 /**
  * Animated 3D neural network (three.js, WebGL).
@@ -132,11 +132,16 @@ export function NeuralNetwork({
       });
       root.add(new THREE.LineSegments(linkGeo, linkMat));
 
+      /** Fraction of a link after which the target node starts to light up. */
+      const GROW_FROM = 0.7;
+      /** Glow decay per second (full glow fades in 1 / GLOW_DECAY seconds). */
+      const GLOW_DECAY = 0.45;
+
       // ---- Signals: bright particles travelling along links, layer by layer ----
       const outgoing = new Map<number, number[]>();
       links.forEach(([i], k) => outgoing.set(i, [...(outgoing.get(i) ?? []), k]));
       const signalCount = ambient ? 30 : 48;
-      const signals = Array.from({ length: signalCount }, () => ({ link: 0, t: Math.random(), speed: 0 }));
+      const signals = Array.from({ length: signalCount }, () => ({ link: 0, t: Math.random(), speed: 0, sounded: false }));
       const firstLayer = nodes.map((n, i) => (n.layer === 0 ? i : -1)).filter((i) => i >= 0);
       const startSignal = (s: (typeof signals)[number], from?: number) => {
         const origin = from ?? firstLayer[Math.floor(Math.random() * firstLayer.length)];
@@ -144,6 +149,7 @@ export function NeuralNetwork({
         if (!options?.length) return startSignal(s);
         s.link = options[Math.floor(Math.random() * options.length)];
         s.t = 0;
+        s.sounded = false;
         s.speed = 0.16 + Math.random() * 0.18; // slow, calm impulses (about 3–6 s per link)
       };
       signals.forEach((s) => {
@@ -151,6 +157,7 @@ export function NeuralNetwork({
         const origins = [...outgoing.keys()];
         startSignal(s, origins[Math.floor(Math.random() * origins.length)]);
         s.t = Math.random();
+        s.sounded = s.t > GROW_FROM;
       });
       const sigGeo = new THREE.BufferGeometry();
       const sigPos = new Float32Array(signalCount * 3);
@@ -223,14 +230,22 @@ export function NeuralNetwork({
 
       const step = (dt: number, time: number) => {
         nodeMat.uniforms.uTime.value = time;
-        for (let i = 0; i < nodeGlow.length; i++) nodeGlow[i] = Math.max(0, nodeGlow[i] - dt * 0.55);
+        for (let i = 0; i < nodeGlow.length; i++) nodeGlow[i] = Math.max(0, nodeGlow[i] - dt * GLOW_DECAY);
         signals.forEach((s, k) => {
           s.t += dt * s.speed;
           const j = links[s.link][1];
+          // The target node's light grows as the impulse approaches (last part of the link)…
+          if (s.t > GROW_FROM) {
+            nodeGlow[j] = Math.max(nodeGlow[j], Math.min(1, (s.t - GROW_FROM) / (1 - GROW_FROM)));
+            if (!s.sounded) {
+              s.sounded = true;
+              // …and the hum swells over the same time, then fades exactly as the glow decays.
+              if (!ambient && !reduced)
+                playHum((1 - GROW_FROM) / s.speed, 1 / GLOW_DECAY, nodes[j].layer / Math.max(1, layerSizes.length - 1));
+            }
+          }
           if (s.t >= 1) {
             nodeGlow[j] = 1;
-            // Water-drop sound on an impulse (hero only; off unless the visitor turned it on; throttled).
-            if (!ambient && !reduced) playDrop(nodes[j].layer / Math.max(1, layerSizes.length - 1));
             if (outgoing.has(j)) startSignal(s, j);
             else startSignal(s);
           }

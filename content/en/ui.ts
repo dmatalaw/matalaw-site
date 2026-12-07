@@ -44,7 +44,7 @@ export const ui: UI = {
     risk: { title: 'Risk Management', body: 'GRC, enterprise risk management, business continuity and recovery, and reporting to management and the board.' },
     integrated: { title: 'Integrated Solutions', body: 'Engagements that require legal, technology and management perspectives together.' },
   },
-  sound: { on: 'Turn on water-drop sounds', off: 'Mute sounds' },
+  sound: { on: 'Turn on calm sound', off: 'Mute sound' },
   home: {
     seo: {
       title: 'MataLaw | Law, Technology & Risk Management – One Integrated Perspective',
