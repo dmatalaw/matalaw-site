@@ -1,4 +1,4 @@
 :HL["/matalaw-site/v2/_next/static/chunks/3az2161jozg8e.css","style"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"/_not-found","h":96,"c":"$Q2"}]]
-0:{"b":"SozvqmzITcJhD2aanR5ry","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"P_-DG252QDEJme_tAjt1J","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
