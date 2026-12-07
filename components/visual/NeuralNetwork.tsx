@@ -99,7 +99,7 @@ export function NeuralNetwork({
             vec2 c = gl_PointCoord - 0.5; float d = length(c);
             float core = smoothstep(0.5, 0.0, d);
             float halo = smoothstep(0.5, 0.15, d) * 0.6;
-            vec3 base = mix(vec3(0.44,0.83,0.78), vec3(0.85,1.0,0.97), vGlow);
+            vec3 base = mix(vec3(0.62,0.72,0.96), vec3(0.9,0.94,1.0), vGlow);
             float a = (core*0.9 + halo) * (0.55 + vGlow*0.9);
             if (a < 0.01) discard;
             gl_FragColor = vec4(base, a);
@@ -124,7 +124,7 @@ export function NeuralNetwork({
       const linkGeo = new THREE.BufferGeometry();
       linkGeo.setAttribute('position', new THREE.BufferAttribute(linkPos, 3));
       const linkMat = new THREE.LineBasicMaterial({
-        color: 0x6fd3c7,
+        color: 0x9db7f5,
         transparent: true,
         opacity: ambient ? 0.1 : 0.16,
         blending: THREE.AdditiveBlending,
@@ -156,7 +156,7 @@ export function NeuralNetwork({
       const sigPos = new Float32Array(signalCount * 3);
       sigGeo.setAttribute('position', new THREE.BufferAttribute(sigPos, 3));
       const sigMat = new THREE.PointsMaterial({
-        color: 0xe8fffb,
+        color: 0xeef3ff,
         size: ambient ? 0.12 : 0.14,
         transparent: true,
         opacity: 0.95,

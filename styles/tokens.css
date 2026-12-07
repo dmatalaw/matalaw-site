@@ -35,10 +35,10 @@
   --c-gray-100: #eff0f1;
   --c-gray-200: #e2e5e9;
   --c-gray-300: #cfd4da;
-  --c-teal-700: #0b6b64;
-  --c-teal-600: #0e7c74;
-  --c-teal-300: #6fd3c7;
-  --c-teal-100: #e1f3f0;
+  --c-teal-700: #1b2f6b; /* v2: navy blue replaces green */
+  --c-teal-600: #24408e;
+  --c-teal-300: #9db7f5;
+  --c-teal-100: #e3e9f8;
   --c-amber-100: #fff4d6;
   --c-amber-700: #7a4b00;
   --c-red-700: #b42318;
@@ -69,8 +69,8 @@
   --color-focus: #1a73e8;
   --color-error: var(--c-red-700);
   --color-error-bg: var(--c-red-50);
-  --color-success: var(--c-green-700);
-  --color-success-bg: var(--c-green-50);
+  --color-success: var(--c-teal-700); /* v2: navy instead of green */
+  --color-success-bg: var(--c-teal-100);
   --color-pending-bg: var(--c-amber-100);
   --color-pending-text: var(--c-amber-700);
 
