@@ -184,6 +184,10 @@ export interface Article {
 export interface LegalSection {
   heading: string;
   paragraphs: string[];
+  /** Optional bullet list shown after the paragraphs. */
+  items?: string[];
+  /** Optional paragraphs shown after the list. */
+  after?: string[];
   /** Items that must be filled in / verified before publication. */
   pendingNotes?: string[];
 }

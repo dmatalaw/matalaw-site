@@ -1,4 +1,5 @@
 import { photoCredits } from '@/content/photos';
+import { ConsentSettingsButton } from '@/components/privacy/ConsentBanner';
 import Link from 'next/link';
 import type { Locale } from '@/lib/i18n/config';
 import { localePath } from '@/lib/i18n/paths';
@@ -81,6 +82,9 @@ export function Footer({ locale }: { locale: Locale }) {
               </li>
               <li>
                 <Link href={localePath(locale, '/legal-notice')}>{f.legalNotice}</Link>
+              </li>
+              <li>
+                <ConsentSettingsButton label={ui.consent.footerLink} />
               </li>
             </ul>
           </nav>

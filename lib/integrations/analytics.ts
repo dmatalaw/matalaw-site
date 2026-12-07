@@ -6,6 +6,8 @@
  * - No provider is active by default. To enable one, implement `AnalyticsProvider`
  *   and register it in `getAnalyticsProvider()` – only after a legal review of consent requirements.
  */
+import { hasConsent } from '@/lib/privacy/consent';
+
 export const analyticsEvents = [
   'page_view',
   'service_page_view',
@@ -50,6 +52,7 @@ export function sanitizeProps(props: Record<string, unknown>): AnalyticsProps {
 
 export function track(event: AnalyticsEvent, props: Record<string, unknown> = {}): void {
   if (!(analyticsEvents as readonly string[]).includes(event)) return;
+  if (!hasConsent('analytics')) return; // opt-in only (cookie consent banner)
   try {
     getAnalyticsProvider().track(event, sanitizeProps(props));
   } catch {

@@ -8,6 +8,8 @@ import { siteUrl } from '@/lib/seo/site-url';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 import { AnalyticsListener } from '@/components/layout/AnalyticsListener';
+import { ConsentBanner } from '@/components/privacy/ConsentBanner';
+import { localePath } from '@/lib/i18n/paths';
 import '@/styles/tokens.css';
 import '@/styles/base.css';
 import '@/styles/components.css';
@@ -66,6 +68,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<'/[
           {children}
         </main>
         <Footer locale={locale} />
+        <ConsentBanner t={ui.consent} privacyHref={localePath(locale, '/privacy')} />
         <AnalyticsListener locale={locale} />
       </body>
     </html>

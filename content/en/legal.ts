@@ -1,4 +1,5 @@
 import type { LegalDoc, LegalDocKey } from '../types';
+import { privacyEn } from './privacy-policy';
 
 /**
  * ⚠ DRAFT STRUCTURES ONLY – not final legal texts (PRD §11.3).
@@ -6,58 +7,7 @@ import type { LegalDoc, LegalDocKey } from '../types';
  * then `status` set to 'approved'. Factual statements below describe how this website is built.
  */
 export const legal: Record<LegalDocKey, LegalDoc> = {
-  privacy: {
-    title: 'Privacy Policy',
-    seo: { title: 'Privacy Policy | MataLaw', description: 'The MataLaw website privacy policy.' },
-    status: 'draft',
-    intro: 'This document describes how personal information is collected and used on this website. It is a draft pending professional review and approval.',
-    sections: [
-      {
-        heading: 'Who is responsible for the information',
-        paragraphs: ['MataLaw is a trade name and not a separate legal entity.'],
-        pendingNotes: ['Name of the party responsible for the data (database controller), contact details and address.'],
-      },
-      {
-        heading: 'What information we collect',
-        paragraphs: [
-          'Contact form: full name, company or organization, role (optional), email, phone (optional), area of interest and a description of the need.',
-          'Proposal request form: full name, company, email, phone, requested service, engagement type, scope description, timeline and additional details (optional).',
-          'Please do not submit confidential or sensitive information through these forms.',
-        ],
-      },
-      {
-        heading: 'Purposes of use',
-        paragraphs: ['The information is used to handle your inquiry, check fit, schedule a call and prepare a proposal. It is not used for marketing emails.'],
-      },
-      {
-        heading: 'Cookies, analytics and third-party tools',
-        paragraphs: [
-          'In its current configuration, the website does not set cookies and does not run third-party analytics or advertising tools.',
-          'Form details, email addresses and free text are never sent to analytics tools.',
-        ],
-        pendingNotes: ['If an analytics tool is enabled – update this section and review consent requirements before activation.'],
-      },
-      {
-        heading: 'Sharing and transfers outside Israel',
-        paragraphs: ['Inquiries are sent through an email provider to a business inbox.'],
-        pendingNotes: ['Names of hosting and email providers, server locations, and review of data transfers outside Israel.'],
-      },
-      {
-        heading: 'Retention',
-        paragraphs: ['The website itself does not store inquiry content in a database.'],
-        pendingNotes: ['Retention period for inquiries in the inbox and deletion policy.'],
-      },
-      {
-        heading: 'Your rights',
-        paragraphs: ['You may request to access, correct or delete your information, in accordance with applicable law.'],
-        pendingNotes: ['Channel for exercising rights and description of rights under applicable law – after legal review.'],
-      },
-      {
-        heading: 'Security',
-        paragraphs: ['Communication with the website is encrypted (HTTPS). Forms are protected against abuse, and submitted data is not written to server logs.'],
-      },
-    ],
-  },
+  privacy: privacyEn,
   accessibility: {
     title: 'Accessibility Statement',
     seo: { title: 'Accessibility Statement | MataLaw', description: 'The MataLaw website accessibility statement.' },

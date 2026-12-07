@@ -34,6 +34,14 @@ export function LegalPage({ locale, docKey }: { locale: Locale; docKey: LegalDoc
                 ) : (
                   s.paragraphs.map((p) => <p key={p}>{p}</p>)
                 )}
+                {s.items && (
+                  <ul>
+                    {s.items.map((i) => (
+                      <li key={i}>{i}</li>
+                    ))}
+                  </ul>
+                )}
+                {s.after?.map((p) => <p key={p}>{p}</p>)}
                 {s.pendingNotes?.map((n) => <Pending key={n} locale={locale} note={n} />)}
               </section>
             ))}

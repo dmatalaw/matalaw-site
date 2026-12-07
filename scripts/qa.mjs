@@ -44,6 +44,12 @@ if (process.env.QA_STUB_REMOTE_IMAGES !== '0') {
   const pixel = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=', 'base64');
   await context.route('https://images.unsplash.com/**', (route) => route.fulfill({ status: 200, contentType: 'image/png', body: pixel }));
 }
+// Page checks run with a stored "reject non-essential" choice so the cookie banner does not cover content.
+// The banner itself is tested in its own flow below, in a fresh context.
+await context.addInitScript(() => {
+  if (!localStorage.getItem('matalaw-consent'))
+    localStorage.setItem('matalaw-consent', JSON.stringify({ v: 1, analytics: false, marketing: false, ts: Date.now() }));
+});
 const page = await context.newPage();
 let consoleErrors = [];
 page.on('console', (m) => m.type() === 'error' && consoleErrors.push(m.text()));
@@ -153,6 +159,33 @@ await flow('root redirects by Accept-Language', async () => {
   const en = await fetch(`${BASE}/`, { redirect: 'manual', headers: { 'accept-language': 'en-US,en;q=0.9' } });
   assert(he.headers.get('location').endsWith('/he'), 'he');
   assert(en.headers.get('location').endsWith('/en'), 'en');
+});
+
+await flow('cookie banner: shown on first visit, reject hides it, footer link reopens settings', async () => {
+  const ctx = await browser.newContext();
+  const p = await ctx.newPage();
+  await p.goto(`${BASE}/en/`);
+  const banner = p.getByRole('dialog', { name: 'Privacy and cookies' });
+  await banner.waitFor();
+  await banner.getByRole('button', { name: 'Reject non-essential' }).click();
+  await banner.waitFor({ state: 'detached' });
+  const stored = await p.evaluate(() => JSON.parse(localStorage.getItem('matalaw-consent') || 'null'));
+  assert(stored && stored.analytics === false && stored.marketing === false, 'rejection stored');
+  await p.reload();
+  assert((await p.locator('.consent').count()) === 0, 'banner stays closed after a choice');
+  await p.getByRole('button', { name: 'Cookie settings' }).click();
+  const settings = p.getByRole('dialog', { name: 'Cookie settings' });
+  await settings.waitFor();
+  await settings.getByLabel(/Analytics/).check();
+  await settings.getByRole('button', { name: 'Save my choice' }).click();
+  const after = await p.evaluate(() => JSON.parse(localStorage.getItem('matalaw-consent') || 'null'));
+  assert(after.analytics === true && after.marketing === false, 'granular choice stored');
+  await p.goto(`${BASE}/he/`);
+  await ctx.clearCookies();
+  await p.evaluate(() => localStorage.clear());
+  await p.reload();
+  await p.getByRole('dialog', { name: 'פרטיות ועוגיות (Cookies)' }).waitFor();
+  await ctx.close();
 });
 
 await flow('mobile menu: open, keyboard, Escape restores focus', async () => {

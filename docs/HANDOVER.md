@@ -62,3 +62,11 @@
 
 - [ ] **Replace stock photos.** The v2 photos are illustrative Unsplash images hotlinked from `images.unsplash.com` (see `docs/CREDITS.md`). They do not show MataLaw staff or clients. Before production: supply approved, consented photos, self-host them under `public/`, update `content/photos.ts`, and drop Unsplash from the CSP `img-src`.
 - [ ] **Approve the 3D neural network visual** (home hero and the "How we work" band). It is generated in code (three.js, MIT), pauses off-screen, and renders a still frame for users who prefer reduced motion.
+- [ ] **Cookie consent banner.** Added in v2 (`components/privacy/ConsentBanner.tsx`, `lib/privacy/consent.ts`). Non-essential tools stay off until opt-in; "Cookie settings" in the footer reopens it. Wording needs legal review. If a tool is added, bump `CONSENT_VERSION` so visitors are asked again, and gate the tool with `hasConsent()`.
+- [ ] **Privacy policy (v2, expanded for Israeli law incl. Amendment 13 and the GDPR)** in `content/{he,en}/privacy-policy.ts`. Still a draft for legal review. Details only the owner can supply:
+  - Controller's full legal name, ID / registration number, postal address and privacy email.
+  - DPO details (if appointed or required) and EU Art. 27 representative (if the site targets the EU and one is required).
+  - Hosting and email providers used in production, where they store data, and the transfer mechanism.
+  - Retention periods (inquiries without an engagement, with an engagement, hosting logs).
+  - Mailbox security measures and internal access policy.
+  - "Last updated" date; remove the Unsplash paragraph once photos are self-hosted.
