@@ -135,7 +135,7 @@ export function NeuralNetwork({
       /** Fraction of a link after which the target node starts to light up. */
       const GROW_FROM = 0.7;
       /** Glow decay per second (full glow fades in 1 / GLOW_DECAY seconds). */
-      const GLOW_DECAY = 0.45;
+      const GLOW_DECAY = 0.3;
 
       // ---- Signals: bright particles travelling along links, layer by layer ----
       const outgoing = new Map<number, number[]>();
@@ -150,7 +150,7 @@ export function NeuralNetwork({
         s.link = options[Math.floor(Math.random() * options.length)];
         s.t = 0;
         s.sounded = false;
-        s.speed = 0.16 + Math.random() * 0.18; // slow, calm impulses (about 3–6 s per link)
+        s.speed = 0.1 + Math.random() * 0.1; // slow, calm impulses (about 5–10 s per link)
       };
       signals.forEach((s) => {
         // Spread the initial signals across all layers so the network looks busy from the first frame.

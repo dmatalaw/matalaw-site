@@ -3,7 +3,7 @@
  *
  * - Each hum follows the light of the node it belongs to: the volume rises while the node's glow grows
  *   (as the impulse approaches) and fades exactly as the glow decays.
- * - Low, warm tones from a pentatonic set (A2–A3), softened by a low-pass filter, with a slightly detuned
+ * - Deep, warm tones from a pentatonic set (A1–A2), softened by a low-pass filter, with a slightly detuned
  *   partner tone for a gentle, slow beating – a meditative drone rather than a beep.
  * - Synthesized with the Web Audio API: no audio files, nothing to license or download.
  * - OFF by default. Starts only after the visitor presses the sound button (browsers require a user gesture).
@@ -13,10 +13,10 @@
 const PREF_KEY = 'matalaw-sound';
 export const SOUND_CHANGE_EVENT = 'matalaw:sound-change';
 
-/** Pentatonic, low register (Hz): A2, C3, D3, E3, G3, A3. */
-const NOTES = [110, 130.81, 146.83, 164.81, 196, 220];
-const MAX_VOICES = 4;
-const MIN_GAP = 0.6;
+/** Pentatonic, deep register (Hz): A1, C2, D2, E2, G2, A2. */
+const NOTES = [55, 65.41, 73.42, 82.41, 98, 110];
+const MAX_VOICES = 3;
+const MIN_GAP = 1.6;
 
 let ctx: AudioContext | null = null;
 let bus: GainNode | null = null;
@@ -49,10 +49,10 @@ export async function setSound(on: boolean): Promise<void> {
       comp.ratio.value = 3;
       const lowpass = ctx.createBiquadFilter();
       lowpass.type = 'lowpass';
-      lowpass.frequency.value = 700;
+      lowpass.frequency.value = 420;
       lowpass.Q.value = 0.3;
       bus = ctx.createGain();
-      bus.gain.value = 0.22;
+      bus.gain.value = 0.11;
       bus.connect(lowpass).connect(comp).connect(ctx.destination);
     }
     if (ctx.state === 'suspended') await ctx.resume();
@@ -90,8 +90,9 @@ export function playHum(attack: number, release: number, pitch = Math.random()):
   // Fundamental + a quieter octave for warmth, and a partner detuned by ~1.5 Hz for slow beating.
   const parts: [number, number][] = [
     [freq, 1],
-    [freq + 1.5, 0.6],
-    [freq * 2, 0.18],
+    [freq + 0.6, 0.6],
+    // Small laptop and phone speakers barely reproduce the deep fundamental, so the octave carries it there.
+    [freq * 2, 0.35],
   ];
   parts.forEach(([f, level]) => {
     const osc = ctx!.createOscillator();
