@@ -12,6 +12,7 @@ import { Timeline } from '@/components/sections/Timeline';
 import { CtaBand } from '@/components/sections/CtaBand';
 import { HeroVisual } from '@/components/sections/HeroVisual';
 import { NeuralNetwork } from '@/components/visual/NeuralNetwork';
+import { SoundToggle } from '@/components/visual/SoundToggle';
 import { StockPhoto } from '@/components/ui/StockPhoto';
 import type { PhotoKey } from '@/content/photos';
 import { LinkCard } from '@/components/cards/LinkCard';
@@ -66,6 +67,9 @@ export default async function HomePage({ params }: PageProps<'/[locale]'>) {
             </div>
           </div>
           <HeroVisual labels={ui.circles} />
+        </div>
+        <div className="hero__sound">
+          <SoundToggle labelOn={ui.sound.on} labelOff={ui.sound.off} />
         </div>
       </section>
 

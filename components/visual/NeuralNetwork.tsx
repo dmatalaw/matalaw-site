@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from 'react';
 import type * as THREE from 'three';
+import { playDrop } from '@/lib/visual/drop-sound';
 
 /**
  * Animated 3D neural network (three.js, WebGL).
@@ -134,7 +135,7 @@ export function NeuralNetwork({
       // ---- Signals: bright particles travelling along links, layer by layer ----
       const outgoing = new Map<number, number[]>();
       links.forEach(([i], k) => outgoing.set(i, [...(outgoing.get(i) ?? []), k]));
-      const signalCount = ambient ? 40 : 70;
+      const signalCount = ambient ? 30 : 48;
       const signals = Array.from({ length: signalCount }, () => ({ link: 0, t: Math.random(), speed: 0 }));
       const firstLayer = nodes.map((n, i) => (n.layer === 0 ? i : -1)).filter((i) => i >= 0);
       const startSignal = (s: (typeof signals)[number], from?: number) => {
@@ -143,7 +144,7 @@ export function NeuralNetwork({
         if (!options?.length) return startSignal(s);
         s.link = options[Math.floor(Math.random() * options.length)];
         s.t = 0;
-        s.speed = 0.55 + Math.random() * 0.7;
+        s.speed = 0.16 + Math.random() * 0.18; // slow, calm impulses (about 3–6 s per link)
       };
       signals.forEach((s) => {
         // Spread the initial signals across all layers so the network looks busy from the first frame.
@@ -222,12 +223,14 @@ export function NeuralNetwork({
 
       const step = (dt: number, time: number) => {
         nodeMat.uniforms.uTime.value = time;
-        for (let i = 0; i < nodeGlow.length; i++) nodeGlow[i] = Math.max(0, nodeGlow[i] - dt * 1.4);
+        for (let i = 0; i < nodeGlow.length; i++) nodeGlow[i] = Math.max(0, nodeGlow[i] - dt * 0.55);
         signals.forEach((s, k) => {
           s.t += dt * s.speed;
           const j = links[s.link][1];
           if (s.t >= 1) {
             nodeGlow[j] = 1;
+            // Water-drop sound on an impulse (hero only; off unless the visitor turned it on; throttled).
+            if (!ambient && !reduced) playDrop(nodes[j].layer / Math.max(1, layerSizes.length - 1));
             if (outgoing.has(j)) startSignal(s, j);
             else startSignal(s);
           }

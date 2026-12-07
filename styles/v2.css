@@ -398,3 +398,40 @@
   color: var(--c-white);
   text-decoration: underline;
 }
+
+/* ---- Sound toggle for the network's water-drop sounds ---- */
+.hero__sound {
+  position: absolute;
+  z-index: 2;
+  inset-block-end: var(--sp-5);
+  inset-inline-end: var(--sp-5);
+}
+.sound-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  min-block-size: 2.75rem;
+  padding: var(--sp-2) var(--sp-4);
+  border: 1px solid rgb(255 255 255 / 0.28);
+  border-radius: 999px;
+  background: rgb(12 26 46 / 0.6);
+  color: var(--color-on-dark);
+  font: inherit;
+  font-size: var(--fs-sm);
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+}
+.sound-toggle:hover {
+  border-color: var(--color-accent-on-dark);
+  color: var(--c-white);
+}
+.sound-toggle[aria-pressed='true'] {
+  border-color: var(--color-accent-on-dark);
+  color: var(--color-accent-on-dark);
+}
+@media (prefers-reduced-motion: reduce) {
+  /* The network is a still frame, so there are no impulses to sound. */
+  .hero__sound {
+    display: none;
+  }
+}
