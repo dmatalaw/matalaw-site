@@ -1,0 +1,274 @@
+/* ================================================================
+ * Version 2: 3D neural network visuals and photography
+ * ================================================================ */
+
+/* ---- Neural network canvas ---- */
+.nn {
+  position: relative;
+  inline-size: 100%;
+  block-size: 100%;
+}
+.nn-canvas {
+  position: absolute;
+  inset: 0;
+  inline-size: 100% !important;
+  block-size: 100% !important;
+  display: block;
+  opacity: 0;
+  animation: nn-in 1.2s var(--ease) 0.1s forwards;
+}
+@keyframes nn-in {
+  to {
+    opacity: 1;
+  }
+}
+.nn-fallback {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  transition: opacity 0.6s var(--ease);
+}
+.nn-ready .nn-fallback {
+  opacity: 0;
+}
+
+/* ---- Hero v2: the network fills the hero, content sits on top ---- */
+.hero--v2 {
+  min-block-size: min(92vh, 52rem);
+  display: grid;
+  align-items: center;
+  padding-block: clamp(4rem, 3rem + 6vw, 8rem);
+}
+.hero--v2 .hero__inner {
+  grid-template-columns: 1fr;
+}
+.hero__stage {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+.hero__stage .nn {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: 0;
+  inline-size: 100%;
+  opacity: 0.55;
+}
+.hero__stage .hero__visual {
+  display: block;
+  inline-size: min(70%, 26rem);
+  opacity: 0.6;
+}
+.hero--v2::before {
+  /* Readability veil behind the text, toward the text side. */
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+[dir="ltr"] .hero--v2::before {
+  background: linear-gradient(
+    to right,
+    rgb(12 26 46 / 0.85),
+    rgb(12 26 46 / 0.35) 70%
+  );
+}
+[dir="rtl"] .hero--v2::before {
+  background: linear-gradient(
+    to left,
+    rgb(12 26 46 / 0.85),
+    rgb(12 26 46 / 0.35) 70%
+  );
+}
+.hero--v2 .hero__inner,
+.hero--v2 .hero__content {
+  position: relative;
+  z-index: 1;
+}
+.hero__tag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  font-size: var(--fs-xs);
+  color: var(--color-on-dark-muted);
+}
+.hero__tag::before {
+  content: "";
+  inline-size: 0.5rem;
+  block-size: 0.5rem;
+  border-radius: 50%;
+  background: var(--color-accent-on-dark);
+  box-shadow: 0 0 0 4px rgb(111 211 199 / 0.2);
+}
+@media (min-width: 64rem) {
+  .hero__stage .nn {
+    inline-size: 68%;
+    opacity: 1;
+  }
+  [dir="ltr"] .hero--v2::before {
+    background: linear-gradient(
+      to right,
+      rgb(12 26 46 / 0.95) 30%,
+      rgb(12 26 46 / 0) 65%
+    );
+  }
+  [dir="rtl"] .hero--v2::before {
+    background: linear-gradient(
+      to left,
+      rgb(12 26 46 / 0.95) 30%,
+      rgb(12 26 46 / 0) 65%
+    );
+  }
+  .hero--v2 .hero__content {
+    max-inline-size: 38rem;
+  }
+}
+
+/* ---- Ambient network behind a dark section ---- */
+.section--network {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.section__bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: 0.45;
+}
+.section--network > .container {
+  position: relative;
+}
+
+/* ---- Photos ---- */
+.photo {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(
+    135deg,
+    var(--c-navy-800),
+    var(--c-navy-700) 60%,
+    #12423f
+  );
+  box-shadow: var(--shadow);
+}
+.photo img {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  /* Hide alt text if a photo fails to load; the branded frame stays. */
+  color: transparent;
+  font-size: 0;
+}
+.photo--tint::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgb(12 26 46 / 0.35), transparent 55%);
+  pointer-events: none;
+}
+
+.split {
+  display: grid;
+  gap: var(--sp-8);
+  align-items: center;
+}
+@media (min-width: 64rem) {
+  .split {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--sp-9);
+  }
+  .split--wide-media {
+    grid-template-columns: 1.15fr 1fr;
+  }
+}
+.split__text {
+  display: grid;
+  gap: var(--sp-5);
+  align-content: center;
+}
+.split__points {
+  display: grid;
+  gap: var(--sp-5);
+  margin-block-start: var(--sp-2);
+}
+
+/* Photo mosaic: one large and one small overlapping photo */
+.mosaic {
+  position: relative;
+  padding-block-end: 12%;
+  padding-inline-end: 10%;
+}
+.mosaic__small {
+  position: absolute;
+  inline-size: 46%;
+  inset-block-end: 0;
+  inset-inline-end: 0;
+  border: 6px solid var(--color-surface);
+  box-shadow: var(--shadow-lg);
+}
+.mosaic__badge {
+  position: absolute;
+  inset-block-start: var(--sp-5);
+  inset-inline-start: calc(-1 * var(--sp-4));
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  padding: var(--sp-3) var(--sp-4);
+  background: var(--color-dark-bg);
+  color: var(--c-white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-lg);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
+  max-inline-size: 75%;
+}
+.mosaic__badge .icon {
+  color: var(--color-accent-on-dark);
+}
+@media (max-width: 40rem) {
+  .mosaic__badge {
+    inset-inline-start: var(--sp-3);
+  }
+}
+
+/* Pillar cards with photo header */
+.pillar-card--photo {
+  padding: 0;
+  overflow: hidden;
+  border-block-start: 0;
+}
+.pillar-card--photo .photo {
+  border-radius: 0;
+  box-shadow: none;
+}
+.pillar-card--photo .pillar-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  padding: var(--sp-6);
+  border-block-start: 4px solid var(--color-accent);
+  flex: 1;
+}
+
+/* Page header with media */
+.page-header--media .page-header__grid {
+  display: grid;
+  gap: var(--sp-7);
+  align-items: end;
+}
+@media (min-width: 64rem) {
+  .page-header--media .page-header__grid {
+    grid-template-columns: 1.2fr 1fr;
+  }
+}
+
+.photo-credit {
+  font-size: var(--fs-xs);
+}

@@ -1,3 +1,4 @@
+import { photoCredits } from '@/content/photos';
 import Link from 'next/link';
 import type { Locale } from '@/lib/i18n/config';
 import { localePath } from '@/lib/i18n/paths';
@@ -87,6 +88,10 @@ export function Footer({ locale }: { locale: Locale }) {
         <div className="site-footer__bottom">
           <p>{f.tradeName}</p>
           <p>{f.disclaimer}</p>
+          <p className="photo-credit">
+            {f.photoCredit}{' '}
+            <span className="ltr">{photoCredits.join(', ')}</span>
+          </p>
           <p>
             <span className="ltr">© {year} MataLaw.</span> {f.rights}
           </p>

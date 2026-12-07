@@ -11,6 +11,7 @@ import { AnalyticsListener } from '@/components/layout/AnalyticsListener';
 import '@/styles/tokens.css';
 import '@/styles/base.css';
 import '@/styles/components.css';
+import '@/styles/v2.css';
 
 export const dynamicParams = false;
 

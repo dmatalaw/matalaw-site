@@ -57,3 +57,8 @@
 5. **Add a downloadable readiness checklist** (lead magnet) once it's prepared and approved.
 6. **Choose a CRM** and implement `CrmAdapter`, with a defined retention policy.
 7. Later phases (PRD §4.7): client portal, document upload, payments, automated assessments.
+
+## Version 2 (branch `v2`)
+
+- [ ] **Replace stock photos.** The v2 photos are illustrative Unsplash images hotlinked from `images.unsplash.com` (see `docs/CREDITS.md`). They do not show MataLaw staff or clients. Before production: supply approved, consented photos, self-host them under `public/`, update `content/photos.ts`, and drop Unsplash from the CSP `img-src`.
+- [ ] **Approve the 3D neural network visual** (home hero and the "How we work" band). It is generated in code (three.js, MIT), pauses off-screen, and renders a still frame for users who prefer reduced motion.

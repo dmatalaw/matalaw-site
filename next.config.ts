@@ -14,7 +14,8 @@ const csp = [
   "default-src 'self'",
   `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ''}`,
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: blob:",
+  // Version 2 hotlinks stock photos from Unsplash's image CDN (replace with self-hosted photos for production).
+  "img-src 'self' data: blob: https://images.unsplash.com",
   "font-src 'self'",
   "connect-src 'self'",
   "object-src 'none'",

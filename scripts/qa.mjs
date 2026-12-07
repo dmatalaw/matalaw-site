@@ -38,6 +38,12 @@ console.log(`Checking ${urls.length} pages from sitemap.xml`);
 
 const browser = await chromium.launch({ executablePath: CHROME, args: ['--no-sandbox'] });
 const context = await browser.newContext();
+// Version 2 hotlinks Unsplash photos. When that host is unreachable from the QA machine,
+// answer with a small placeholder image so a blocked network is not reported as a page error.
+if (process.env.QA_STUB_REMOTE_IMAGES !== '0') {
+  const pixel = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=', 'base64');
+  await context.route('https://images.unsplash.com/**', (route) => route.fulfill({ status: 200, contentType: 'image/png', body: pixel }));
+}
 const page = await context.newPage();
 let consoleErrors = [];
 page.on('console', (m) => m.type() === 'error' && consoleErrors.push(m.text()));

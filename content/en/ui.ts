@@ -319,6 +319,7 @@ export const ui: UI = {
     proposal: 'Request a proposal',
     tradeName: 'MataLaw is a trade name and not a separate legal entity.',
     disclaimer: 'The information on this website is general information only and does not constitute legal advice or a substitute for individual professional advice.',
+    photoCredit: 'Photos are illustrative stock images from Unsplash and do not depict MataLaw staff or clients. Photography:',
     rights: 'All rights reserved.',
   },
   notFound: {
