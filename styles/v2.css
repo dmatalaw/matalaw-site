@@ -43,6 +43,29 @@
 .hero--v2 .hero__inner {
   grid-template-columns: 1fr;
 }
+/* The three-circles brand motif stays visible on every screen size in v2, above the network. */
+.hero--v2 .hero__visual {
+  display: block;
+  inline-size: min(78%, 22rem);
+  filter: drop-shadow(0 0 18px rgb(111 211 199 / 0.35));
+}
+@media (min-width: 64rem) {
+  .hero--v2 .hero__inner {
+    grid-template-columns: 1.35fr 1fr;
+  }
+  .hero--v2 .hero__visual {
+    inline-size: min(100%, 26rem);
+  }
+}
+.page-header .hero__visual--light {
+  display: block;
+  justify-self: center;
+  inline-size: min(70%, 18rem);
+  color: var(--color-accent);
+}
+.hero__visual--light text {
+  fill: var(--color-heading);
+}
 .hero__stage {
   position: absolute;
   inset: 0;
@@ -54,11 +77,6 @@
   inset-inline-end: 0;
   inline-size: 100%;
   opacity: 0.55;
-}
-.hero__stage .hero__visual {
-  display: block;
-  inline-size: min(70%, 26rem);
-  opacity: 0.6;
 }
 .hero--v2::before {
   /* Readability veil behind the text, toward the text side. */
@@ -271,4 +289,12 @@
 
 .photo-credit {
   font-size: var(--fs-xs);
+}
+
+/* Keep circle labels readable over the moving network. */
+.hero--v2 .hero__visual text {
+  paint-order: stroke;
+  stroke: var(--c-navy-900);
+  stroke-width: 5px;
+  stroke-linejoin: round;
 }

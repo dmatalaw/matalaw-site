@@ -1,28 +1,25 @@
-import type { Metadata } from "next";
-import Image from "next/image";
-import { notFound } from "next/navigation";
-import { isLocale } from "@/lib/i18n/config";
-import { getUi } from "@/lib/content";
-import { pageMetadata } from "@/lib/seo/metadata";
-import { site } from "@/content/site";
-import { isPending } from "@/content/types";
-import { PageHeader } from "@/components/sections/PageHeader";
-import { SectionHead } from "@/components/sections/SectionHead";
-import { CtaBand } from "@/components/sections/CtaBand";
-import { MaybePending } from "@/components/ui/Pending";
-import { StockPhoto } from "@/components/ui/StockPhoto";
+import type { Metadata } from 'next';
+import Image from 'next/image';
+import { notFound } from 'next/navigation';
+import { isLocale } from '@/lib/i18n/config';
+import { getUi } from '@/lib/content';
+import { pageMetadata } from '@/lib/seo/metadata';
+import { site } from '@/content/site';
+import { isPending } from '@/content/types';
+import { PageHeader } from '@/components/sections/PageHeader';
+import { HeroVisual } from '@/components/sections/HeroVisual';
+import { SectionHead } from '@/components/sections/SectionHead';
+import { CtaBand } from '@/components/sections/CtaBand';
+import { MaybePending } from '@/components/ui/Pending';
+import { StockPhoto } from '@/components/ui/StockPhoto';
 
-export async function generateMetadata({
-  params,
-}: PageProps<"/[locale]/about">): Promise<Metadata> {
+export async function generateMetadata({ params }: PageProps<'/[locale]/about'>): Promise<Metadata> {
   const { locale } = await params;
   if (!isLocale(locale)) return {};
-  return pageMetadata({ locale, path: "/about", ...getUi(locale).about.seo });
+  return pageMetadata({ locale, path: '/about', ...getUi(locale).about.seo });
 }
 
-export default async function AboutPage({
-  params,
-}: PageProps<"/[locale]/about">) {
+export default async function AboutPage({ params }: PageProps<'/[locale]/about'>) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
   const ui = getUi(locale);
@@ -34,6 +31,7 @@ export default async function AboutPage({
     <>
       <PageHeader
         locale={locale}
+        media={<HeroVisual tone="light" labels={ui.circles} />}
         crumbs={[{ label: ui.nav.about }]}
         title={a.title}
         lead={a.lead}
@@ -67,21 +65,13 @@ export default async function AboutPage({
       </section>
 
       {/* Verified profile only – every field below is a placeholder until supplied (PRD §17). */}
-      <section
-        className="section section--white"
-        aria-labelledby="profile-title"
-      >
+      <section className="section section--white" aria-labelledby="profile-title">
         <div className="container">
           <SectionHead id="profile-title" title={a.profileTitle} />
           <div className="profile">
             <div className="profile__photo">
               {site.profile.photo && !isPending(name) ? (
-                <Image
-                  src={site.profile.photo}
-                  alt={name}
-                  width={448}
-                  height={560}
-                />
+                <Image src={site.profile.photo} alt={name} width={448} height={560} />
               ) : (
                 <span aria-hidden="true">MataLaw</span>
               )}

@@ -36,6 +36,8 @@ export const ui = {
     about: 'אודות',
     contact: 'צור קשר',
   },
+  /** Labels of the three-circles brand motif (\n = line break). */
+  circles: ['משפט', 'טכנולוגיה', 'ניהול סיכונים\nעסקיים'] as [string, string, string],
   pillars: {
     law: { title: 'משפט', body: 'משפט מסחרי ותאגידי, הסכמים והתקשרויות, ממשל תאגידי, פרטיות ורגולציה.' },
     technology: { title: 'טכנולוגיה', body: 'אבטחת מידע וסייבר, ממשל טכנולוגי, הערכת סיכונים טכנולוגיים וניהול סיכוני ספקים.' },

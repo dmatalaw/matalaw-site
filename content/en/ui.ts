@@ -36,6 +36,8 @@ export const ui: UI = {
     about: 'About',
     contact: 'Contact',
   },
+  /** Labels of the three-circles brand motif (\n = line break). */
+  circles: ['Law', 'Technology', 'Business Risk\nManagement'] as [string, string, string],
   pillars: {
     law: { title: 'Law', body: 'Commercial and corporate law, contracts, corporate governance, privacy and regulation.' },
     technology: { title: 'Technology', body: 'Information security and cyber, technology governance, technology risk assessment and vendor risk.' },
