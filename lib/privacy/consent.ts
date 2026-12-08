@@ -7,7 +7,9 @@
  * - It expires after 12 months or when CONSENT_VERSION changes (e.g. a new tool is added), and the banner asks again.
  * - Code that would load a non-essential tool must check `hasConsent()` first (see lib/integrations/analytics.ts).
  */
-export const CONSENT_KEY = 'matalaw-consent';
+/** Each deployed version (base path) keeps its own choice, so a new version asks again. */
+const BASE = (process.env.NEXT_PUBLIC_BASE_PATH || '').replace(/\/+$/, '');
+export const CONSENT_KEY = BASE ? `matalaw-consent:${BASE}` : 'matalaw-consent';
 export const CONSENT_VERSION = 1;
 export const CONSENT_MAX_AGE_MS = 365 * 24 * 60 * 60 * 1000;
 export const CONSENT_CHANGE_EVENT = 'matalaw:consent-change';
@@ -43,7 +45,12 @@ export function readConsent(): ConsentState | null {
 }
 
 export function saveConsent(choice: Pick<ConsentState, ConsentCategory>): ConsentState {
-  const state: ConsentState = { v: CONSENT_VERSION, analytics: choice.analytics, marketing: choice.marketing, ts: Date.now() };
+  const state: ConsentState = {
+    v: CONSENT_VERSION,
+    analytics: choice.analytics,
+    marketing: choice.marketing,
+    ts: Date.now(),
+  };
   try {
     window.localStorage.setItem(CONSENT_KEY, JSON.stringify(state));
   } catch {

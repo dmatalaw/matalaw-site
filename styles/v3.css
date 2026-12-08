@@ -139,7 +139,9 @@
   background: var(--color-surface);
   color: var(--color-text);
   text-decoration: none;
-  transition: border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+  transition:
+    border-color var(--dur) var(--ease),
+    box-shadow var(--dur) var(--ease);
 }
 .route-card:hover {
   border-color: var(--color-accent);
@@ -344,4 +346,200 @@
 }
 .article-services h2 {
   margin-block: 0 var(--sp-3);
+}
+
+/* ---------- Accessibility menu ---------- */
+.a11y-menu {
+  position: fixed;
+  inset-block-end: var(--sp-4);
+  inset-inline-start: var(--sp-4);
+  z-index: 60;
+}
+.a11y-menu__button {
+  display: grid;
+  place-items: center;
+  inline-size: 3rem;
+  block-size: 3rem;
+  border-radius: 50%;
+  border: 2px solid var(--c-white);
+  background: var(--c-teal-600);
+  color: var(--c-white);
+  box-shadow: var(--shadow-lg);
+  cursor: pointer;
+}
+.a11y-menu__button:hover {
+  background: var(--c-teal-700);
+}
+.a11y-menu__panel {
+  position: absolute;
+  inset-block-end: calc(100% + var(--sp-2));
+  inset-inline-start: 0;
+  inline-size: min(20rem, calc(100vw - 2rem));
+  max-block-size: calc(100vh - 6rem);
+  overflow-y: auto;
+  display: grid;
+  gap: var(--sp-2);
+  padding: var(--sp-4);
+  background: var(--color-surface);
+  color: var(--color-text);
+  border: 1px solid var(--color-line-strong);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  font-size: 1rem;
+}
+.a11y-menu__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.a11y-menu__head h2 {
+  font-size: var(--fs-md);
+}
+.a11y-menu__close {
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  font-size: 1.5rem;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  color: var(--color-text);
+}
+.a11y-menu__group {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-2);
+}
+.a11y-menu__size {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+}
+.a11y-menu__size button,
+.a11y-menu__toggle,
+.a11y-menu__reset {
+  min-block-size: 2.75rem;
+  padding: var(--sp-2) var(--sp-3);
+  border: 1px solid var(--color-line-strong);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  cursor: pointer;
+}
+.a11y-menu__size button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.a11y-menu__toggle {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  text-align: start;
+}
+.a11y-menu__check {
+  inline-size: 1.1rem;
+  block-size: 1.1rem;
+  border: 2px solid var(--color-text-muted);
+  border-radius: 4px;
+  flex: none;
+}
+.a11y-menu__toggle[aria-pressed='true'] {
+  border-color: var(--c-teal-600);
+  background: var(--color-accent-soft);
+}
+.a11y-menu__toggle[aria-pressed='true'] .a11y-menu__check {
+  background: var(--c-teal-600);
+  border-color: var(--c-teal-600);
+}
+.a11y-menu__statement {
+  color: var(--color-accent-strong);
+  text-decoration: underline;
+  padding-block: var(--sp-1);
+}
+.a11y-menu__note {
+  font-size: var(--fs-xs);
+  color: var(--color-text-muted);
+}
+
+/* Preferences applied to <html> by the accessibility menu */
+html.a11y-links a {
+  text-decoration: underline !important;
+  text-underline-offset: 0.15em;
+  outline: 1px dashed currentColor;
+  outline-offset: 2px;
+}
+html.a11y-font body,
+html.a11y-font button,
+html.a11y-font input,
+html.a11y-font select,
+html.a11y-font textarea {
+  font-family: Arial, 'Segoe UI', system-ui, sans-serif !important;
+  letter-spacing: 0.02em;
+  word-spacing: 0.08em;
+}
+html.a11y-no-motion *,
+html.a11y-no-motion *::before,
+html.a11y-no-motion *::after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+html.a11y-contrast {
+  --c-navy-950: #000000;
+  --c-navy-900: #000000;
+  --c-navy-800: #000000;
+  --c-navy-700: #1a1a1a;
+  --c-graphite: #000000;
+  --c-slate: #000000;
+  --c-slate-light: #000000;
+  --c-offwhite: #ffffff;
+  --c-gray-100: #ffffff;
+  --c-gray-200: #000000;
+  --c-gray-300: #000000;
+  --c-teal-700: #00007a;
+  --c-teal-600: #00007a;
+  --c-teal-300: #ffff00;
+  --c-teal-100: #ffffff;
+  --color-on-dark: #ffffff;
+  --color-on-dark-muted: #ffffff;
+  --color-accent-on-dark: #ffff00;
+}
+html.a11y-contrast canvas {
+  visibility: hidden;
+}
+
+/* Enlarged text: rem-based breakpoints do not follow the root font size, so use the compact header */
+html.a11y-large .main-nav,
+html.a11y-large .header-cta {
+  display: none;
+}
+html.a11y-large .menu-toggle {
+  display: inline-flex !important;
+}
+html.a11y-large .mobile-panel:not([hidden]) {
+  display: block !important;
+}
+html.a11y-large .site-header__actions {
+  margin-inline-start: auto;
+}
+/* On narrow screens the header row keeps its controls on one line at the larger text sizes */
+@media (max-width: 30rem) {
+  html.a11y-size-2 .site-header__inner {
+    zoom: 0.9;
+  }
+  html.a11y-size-3 .site-header__inner {
+    zoom: 0.75;
+  }
+}
+html.a11y-large .imodel {
+  grid-template-columns: minmax(0, 1fr);
+}
+.imodel__legend,
+.imodel__list li > div {
+  min-inline-size: 0;
+}
+.prose .btn {
+  white-space: normal;
+  text-align: center;
 }

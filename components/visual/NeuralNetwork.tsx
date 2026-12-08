@@ -36,7 +36,9 @@ export function NeuralNetwork({
       const testCanvas = document.createElement('canvas');
       if (!(testCanvas.getContext('webgl2') || testCanvas.getContext('webgl'))) return;
 
-      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const reduced =
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+        document.documentElement.classList.contains('a11y-no-motion');
       const ambient = variant === 'ambient';
 
       const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'low-power' });
@@ -67,7 +69,10 @@ export function NeuralNetwork({
           const t = (i + 0.5) / n;
           const r = Math.sqrt(t) * radius;
           const a = i * 2.39996;
-          nodes.push({ pos: new THREE.Vector3(x + (Math.random() - 0.5) * 0.35, Math.cos(a) * r, Math.sin(a) * r), layer: li });
+          nodes.push({
+            pos: new THREE.Vector3(x + (Math.random() - 0.5) * 0.35, Math.cos(a) * r, Math.sin(a) * r),
+            layer: li,
+          });
         }
       });
 
@@ -118,7 +123,10 @@ export function NeuralNetwork({
       }
       const linkPos = new Float32Array(links.length * 6);
       links.forEach(([i, j], k) => {
-        linkPos.set([nodes[i].pos.x, nodes[i].pos.y, nodes[i].pos.z, nodes[j].pos.x, nodes[j].pos.y, nodes[j].pos.z], k * 6);
+        linkPos.set(
+          [nodes[i].pos.x, nodes[i].pos.y, nodes[i].pos.z, nodes[j].pos.x, nodes[j].pos.y, nodes[j].pos.z],
+          k * 6,
+        );
       });
       const linkGeo = new THREE.BufferGeometry();
       linkGeo.setAttribute('position', new THREE.BufferAttribute(linkPos, 3));
@@ -257,7 +265,11 @@ export function NeuralNetwork({
 
       const loop = () => {
         raf = requestAnimationFrame(loop);
-        if (!visible || document.hidden) return;
+        // Paused while hidden, off-screen, or when the visitor stops animations in the accessibility menu.
+        if (!visible || document.hidden || document.documentElement.classList.contains('a11y-no-motion')) {
+          clock.getDelta();
+          return;
+        }
         const dt = Math.min(clock.getDelta(), 0.05);
         step(dt, clock.elapsedTime);
         renderer.render(scene, camera);

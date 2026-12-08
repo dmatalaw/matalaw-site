@@ -6,6 +6,7 @@ import { PageHeader } from '@/components/sections/PageHeader';
 import { Pending } from '@/components/ui/Pending';
 import { site } from '@/content/site';
 import { MaybePending } from '@/components/ui/Pending';
+import { localePath } from '@/lib/i18n/paths';
 
 /** Renders a legal document. Drafts carry a visible "pending professional review" badge. */
 export function LegalPage({ locale, docKey }: { locale: Locale; docKey: LegalDocKey }) {
@@ -18,7 +19,11 @@ export function LegalPage({ locale, docKey }: { locale: Locale; docKey: LegalDoc
         crumbs={[{ label: doc.title }]}
         title={doc.title}
         lead={doc.intro}
-        meta={previewMode && doc.status === 'draft' ? <span className="draft-badge">{ui.common.draftLabel}</span> : undefined}
+        meta={
+          previewMode && doc.status === 'draft' ? (
+            <span className="draft-badge">{ui.common.draftLabel}</span>
+          ) : undefined
+        }
       />
       <section className="section section--white">
         <div className="container container--narrow">
@@ -26,15 +31,9 @@ export function LegalPage({ locale, docKey }: { locale: Locale; docKey: LegalDoc
             {doc.sections.map((s) => (
               <section key={s.heading} className="stack">
                 <h2>{s.heading}</h2>
-                {s.paragraphs.length > 1 && docKey === 'accessibility' ? (
-                  <ul>
-                    {s.paragraphs.map((p) => (
-                      <li key={p}>{p}</li>
-                    ))}
-                  </ul>
-                ) : (
-                  s.paragraphs.map((p) => <p key={p}>{p}</p>)
-                )}
+                {s.paragraphs.map((p) => (
+                  <p key={p}>{p}</p>
+                ))}
                 {s.items && (
                   <ul>
                     {s.items.map((i) => (
@@ -42,14 +41,25 @@ export function LegalPage({ locale, docKey }: { locale: Locale; docKey: LegalDoc
                     ))}
                   </ul>
                 )}
-                {s.after?.map((p) => <p key={p}>{p}</p>)}
-                {s.pendingNotes?.map((n) => <Pending key={n} locale={locale} note={n} />)}
+                {s.after?.map((p) => (
+                  <p key={p}>{p}</p>
+                ))}
+                {s.pendingNotes?.map((n) => (
+                  <Pending key={n} locale={locale} note={n} always={docKey === 'accessibility'} />
+                ))}
               </section>
             ))}
             {docKey === 'accessibility' && (
-              <MaybePending locale={locale} value={site.accessibilityCoordinator[locale]}>
-                {(v) => <p>{v}</p>}
-              </MaybePending>
+              <>
+                <MaybePending locale={locale} value={site.accessibilityCoordinator[locale]} always>
+                  {(v) => <p>{v}</p>}
+                </MaybePending>
+                <p>
+                  <a className="btn btn--primary" href={localePath(locale, '/contact') + '#inquiry-form'}>
+                    {ui.a11yMenu.contactCta}
+                  </a>
+                </p>
+              </>
             )}
           </div>
         </div>

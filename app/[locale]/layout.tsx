@@ -9,6 +9,7 @@ import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 import { AnalyticsListener } from '@/components/layout/AnalyticsListener';
 import { ConsentBanner } from '@/components/privacy/ConsentBanner';
+import { AccessibilityMenu } from '@/components/a11y/AccessibilityMenu';
 import { localePath } from '@/lib/i18n/paths';
 import { JsonLd } from '@/components/ui/JsonLd';
 import { site } from '@/content/site';
@@ -74,6 +75,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<'/[
           {children}
         </main>
         <Footer locale={locale} />
+        <AccessibilityMenu t={ui.a11yMenu} statementHref={localePath(locale, '/accessibility')} />
         <ConsentBanner t={ui.consent} privacyHref={localePath(locale, '/privacy')} />
         <AnalyticsListener locale={locale} />
         {/* Site-wide structured data: only facts shown on the site itself (no address, ratings or credentials). */}
