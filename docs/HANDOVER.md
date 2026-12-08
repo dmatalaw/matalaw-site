@@ -103,3 +103,13 @@ NEXT_PUBLIC_SITE_MODE=production NEXT_PUBLIC_NOINDEX=true NEXT_PUBLIC_SHOW_UNREV
 NEXT_PUBLIC_BASE_PATH=/matalaw-site/v3 NEXT_PUBLIC_SITE_URL=https://dmatalaw.github.io/matalaw-site/v3 \
 node scripts/build-static.mjs
 ```
+
+### Privacy popup and Israeli accessibility (V3 update, 8 December 2026)
+
+- **Cookie popup:** the consent choice is now stored per deployed version (`matalaw-consent:<base path>`), so a visitor who answered on v2 sees the popup again on v3. "Cookie settings" in the footer reopens it; the full privacy policy is linked from the popup.
+- **Accessibility statement (he/en)** rewritten to the Equal Rights for Persons with Disabilities Law 1998 and the Service Accessibility Adjustments Regulations 2013, which refer to IS 5568 (WCAG 2.0 AA): legal framework, conformance level stated honestly (built to AA; automated axe checks on every page at 5 widths plus manual keyboard checks; certified audit pending), list of adjustments, accessibility menu, known limitations, contact section and last-updated date.
+- **Shown as visible placeholders even in production** (the regulations require them on the page): accessibility coordinator name, phone and email; certified auditor name and audit date.
+- **Accessibility menu** (button in the bottom corner): text size up to 150%, high contrast, highlighted links, readable font, stop animations, reset, link to the statement. Settings are kept on the device only. The neural-network animation pauses when animations are stopped.
+- **Tests:** type check, 144 unit tests, full QA (84 pages × 5 widths, axe WCAG A/AA, overflow, 108 links) all pass; menu checked with axe, keyboard (Escape restores focus), persistence, and no horizontal overflow at 150% text on 10 key pages at 360 to 1280 px.
+- **Still required from the owner:** appoint an accessibility coordinator and fill in the details; commission an audit by a certified accessibility auditor; have the statement reviewed legally. An accessibility menu does not replace the audit.
+
