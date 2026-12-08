@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { type Locale, defaultLocale, localeMeta, locales } from '@/lib/i18n/config';
 import { localePath } from '@/lib/i18n/paths';
 import { getAllPaths } from '@/lib/content';
-import { previewMode } from '@/lib/content/mode';
+import { noindexSite } from '@/lib/content/mode';
 import { siteUrl } from './site-url';
 
 interface PageMetaInput {
@@ -45,6 +45,6 @@ export function pageMetadata({ locale, path, title, description, type = 'website
     },
     twitter: { card: 'summary_large_image', title, description },
     // Preview builds must never be indexed.
-    robots: previewMode || noindex ? { index: false, follow: false } : { index: true, follow: true },
+    robots: noindexSite || noindex ? { index: false, follow: false } : { index: true, follow: true },
   };
 }

@@ -29,7 +29,10 @@ export interface FieldRule {
   options?: readonly string[];
 }
 
-export const serviceOptions = [...serviceSlugs, 'other'] as const;
+/** Inquiry topics: every service, plus general and leadership/board inquiries (V3 spec §9.1). */
+export const serviceOptions = ['general', ...serviceSlugs, 'leadership', 'other'] as const;
+export const orgTypeOptions = ['smb', 'growing', 'tech-saas', 'complex', 'public', 'other'] as const;
+export const contactMethodOptions = ['email', 'phone', 'either'] as const;
 export const engagementTypeOptions = ['project', 'retainer', 'outsourcing', 'training', 'unsure'] as const;
 export const timelineOptions = ['asap', '1m', '1-3m', '3m+', 'flexible'] as const;
 
@@ -40,20 +43,25 @@ export const schemas: Record<FormType, Record<string, FieldRule>> = {
     role: { kind: 'text', required: false, max: 100 },
     email: { kind: 'email', required: true, max: 254 },
     phone: { kind: 'phone', required: false, max: 30 },
+    orgType: { kind: 'select', required: false, options: orgTypeOptions },
     interest: { kind: 'select', required: true, options: serviceOptions },
     message: { kind: 'multiline', required: true, min: 10, max: 2000 },
+    contactMethod: { kind: 'select', required: false, options: contactMethodOptions },
     privacyAck: { kind: 'checkbox', required: true },
   },
   proposal: {
     fullName: { kind: 'text', required: true, min: 2, max: 100 },
     organization: { kind: 'text', required: true, min: 2, max: 150 },
     email: { kind: 'email', required: true, max: 254 },
-    phone: { kind: 'phone', required: true, max: 30 },
+    phone: { kind: 'phone', required: false, max: 30 },
+    role: { kind: 'text', required: false, max: 100 },
+    orgType: { kind: 'select', required: false, options: orgTypeOptions },
     service: { kind: 'select', required: true, options: serviceOptions },
     engagementType: { kind: 'select', required: true, options: engagementTypeOptions },
     scope: { kind: 'multiline', required: true, min: 10, max: 3000 },
     timeline: { kind: 'select', required: true, options: timelineOptions },
     additional: { kind: 'multiline', required: false, max: 2000 },
+    contactMethod: { kind: 'select', required: false, options: contactMethodOptions },
     privacyAck: { kind: 'checkbox', required: true },
   },
 };

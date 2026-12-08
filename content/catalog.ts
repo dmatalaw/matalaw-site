@@ -12,102 +12,99 @@ import type {
  * To reorder: change `order`.
  * To feature on the home page: `featured: true`.
  *
- * ⚠ All entries start as `approved: false`. Per the PRD, a service page goes live only after
- *   its content was approved and the service is actually offered (PRD §4.2, §3.6).
+ * V3: the services, solutions and engagement models below follow the owner's V3 specification
+ * (§3.3, §3.6, §4), which defines them as the offering, so they are approved for display.
+ * DPO / CISO are described as offered "where defined in the engagement agreement".
  */
 export const services: ServiceCatalogEntry[] = [
   {
     slug: 'commercial-corporate-law',
     order: 10,
-    approved: false,
+    approved: true,
     pillar: 'law',
     featured: true,
-    engagementModels: ['defined-projects', 'ongoing-retainer'],
+    engagementModels: ['defined-projects', 'legal-retainer', 'ongoing-advisory'],
     related: ['privacy-data-protection', 'grc-risk-management'],
   },
   {
     slug: 'privacy-data-protection',
     order: 20,
-    approved: false,
-    pillar: 'law',
+    approved: true,
+    pillar: 'privacy',
     featured: true,
-    engagementModels: ['assessments', 'defined-projects', 'ongoing-retainer', 'training'],
-    related: ['dpo-as-a-service', 'cybersecurity'],
+    engagementModels: ['assessments', 'implementation-programs', 'ongoing-advisory', 'training'],
+    related: ['dpo-as-a-service', 'cybersecurity', 'commercial-corporate-law'],
   },
   {
     slug: 'dpo-as-a-service',
     order: 30,
-    approved: false,
-    pillar: 'law',
+    approved: true,
+    pillar: 'privacy',
     featured: false,
-    engagementModels: ['outsourced-services', 'ongoing-retainer'],
+    engagementModels: ['outsourced-functions', 'ongoing-advisory'],
     related: ['privacy-data-protection', 'ciso-as-a-service'],
   },
   {
     slug: 'cybersecurity',
     order: 40,
-    approved: false,
-    pillar: 'technology',
+    approved: true,
+    pillar: 'cyber',
     featured: true,
-    engagementModels: ['assessments', 'defined-projects', 'training'],
-    related: ['ciso-as-a-service', 'grc-risk-management'],
+    engagementModels: ['assessments', 'implementation-programs', 'training'],
+    related: ['ciso-as-a-service', 'grc-risk-management', 'business-continuity'],
   },
   {
     slug: 'ciso-as-a-service',
     order: 50,
-    approved: false,
-    pillar: 'technology',
+    approved: true,
+    pillar: 'cyber',
     featured: false,
-    engagementModels: ['outsourced-services', 'ongoing-retainer'],
+    engagementModels: ['outsourced-functions', 'ongoing-advisory'],
     related: ['cybersecurity', 'dpo-as-a-service'],
   },
   {
     slug: 'grc-risk-management',
     order: 60,
-    approved: false,
+    approved: true,
     pillar: 'risk',
     featured: true,
-    engagementModels: ['assessments', 'defined-projects', 'ongoing-retainer'],
+    engagementModels: ['assessments', 'implementation-programs', 'ongoing-advisory', 'leadership-support'],
     related: ['business-continuity', 'cybersecurity'],
   },
   {
     slug: 'business-continuity',
     order: 70,
-    approved: false,
+    approved: true,
     pillar: 'risk',
     featured: false,
-    engagementModels: ['defined-projects', 'assessments', 'training'],
-    related: ['grc-risk-management', 'commercial-corporate-law'],
-  },
-  {
-    slug: 'integrated-solutions',
-    order: 80,
-    approved: false,
-    pillar: 'integrated',
-    featured: true,
-    engagementModels: ['defined-projects', 'ongoing-retainer', 'outsourced-services'],
-    related: ['privacy-data-protection', 'grc-risk-management', 'business-continuity'],
+    engagementModels: ['defined-projects', 'implementation-programs', 'training'],
+    related: ['grc-risk-management', 'cybersecurity'],
   },
 ];
 
 export const solutions: SolutionCatalogEntry[] = [
-  { slug: 'small-medium-businesses', order: 10, approved: false, services: ['commercial-corporate-law', 'privacy-data-protection', 'cybersecurity'] },
-  { slug: 'growing-companies', order: 20, approved: false, services: ['commercial-corporate-law', 'privacy-data-protection', 'grc-risk-management'] },
-  { slug: 'technology-companies', order: 30, approved: false, services: ['privacy-data-protection', 'ciso-as-a-service', 'commercial-corporate-law'] },
-  { slug: 'complex-organizations', order: 40, approved: false, services: ['grc-risk-management', 'business-continuity', 'dpo-as-a-service'] },
-  { slug: 'management-boards', order: 50, approved: false, services: ['grc-risk-management', 'integrated-solutions', 'cybersecurity'] },
+  { slug: 'privacy-program', order: 10, approved: true, services: ['privacy-data-protection', 'dpo-as-a-service', 'cybersecurity'] },
+  { slug: 'cyber-risk-management', order: 20, approved: true, services: ['cybersecurity', 'ciso-as-a-service', 'business-continuity'] },
+  { slug: 'regulatory-advisory', order: 30, approved: true, services: ['privacy-data-protection', 'grc-risk-management', 'commercial-corporate-law'] },
+  { slug: 'governance-board-support', order: 40, approved: true, services: ['grc-risk-management', 'cybersecurity', 'commercial-corporate-law'] },
+  { slug: 'commercial-transactions', order: 50, approved: true, services: ['commercial-corporate-law', 'privacy-data-protection', 'cybersecurity'] },
 ];
 
-/** "Digital products" is a future phase (PRD §4.4) and is intentionally not listed. */
 export const engagementModels: EngagementCatalogEntry[] = [
-  { slug: 'defined-projects', order: 10, approved: false },
-  { slug: 'ongoing-retainer', order: 20, approved: false },
-  { slug: 'outsourced-services', order: 30, approved: false },
-  { slug: 'assessments', order: 40, approved: false },
-  { slug: 'training', order: 50, approved: false },
+  { slug: 'defined-projects', order: 10, approved: true },
+  { slug: 'ongoing-advisory', order: 20, approved: true },
+  { slug: 'legal-retainer', order: 30, approved: true },
+  { slug: 'outsourced-functions', order: 40, approved: true },
+  { slug: 'assessments', order: 50, approved: true },
+  { slug: 'implementation-programs', order: 60, approved: true },
+  { slug: 'training', order: 70, approved: true },
+  { slug: 'leadership-support', order: 80, approved: true },
 ];
 
-/** Working names from PRD §3.6 – show only after delivery capability and scope are confirmed. */
+/**
+ * Named offerings (working names). Not part of the V3 specification, so they stay hidden in production
+ * until the owner confirms names, scope and delivery capability.
+ */
 export const offerings: OfferingCatalogEntry[] = [
   { id: 'privacy-readiness-assessment', order: 10, approved: false, service: 'privacy-data-protection' },
   { id: 'dpo-as-a-service', order: 20, approved: false, service: 'dpo-as-a-service' },
@@ -115,7 +112,7 @@ export const offerings: OfferingCatalogEntry[] = [
   { id: 'ciso-as-a-service', order: 40, approved: false, service: 'ciso-as-a-service' },
   { id: 'business-legal-retainer', order: 50, approved: false, service: 'commercial-corporate-law' },
   { id: 'bcp-drp-program', order: 60, approved: false, service: 'business-continuity' },
-  { id: 'vendor-risk-dpa-review', order: 70, approved: false, service: 'integrated-solutions' },
+  { id: 'vendor-risk-dpa-review', order: 70, approved: false, service: 'grc-risk-management' },
   { id: 'board-risk-report', order: 80, approved: false, service: 'grc-risk-management' },
   { id: 'training-workshops', order: 90, approved: false, service: 'privacy-data-protection' },
 ];

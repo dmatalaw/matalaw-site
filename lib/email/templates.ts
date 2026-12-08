@@ -22,6 +22,8 @@ const labels: Record<string, string> = {
   scope: 'Scope / היקף',
   timeline: 'Timeline / לוח זמנים',
   additional: 'Additional / פרטים נוספים',
+  orgType: 'Organization type / סוג ארגון',
+  contactMethod: 'Preferred contact / ערוץ מועדף',
   privacyAck: 'Privacy notice acknowledged / אישור מדיניות פרטיות',
 };
 

@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { isLocale, locales } from '@/lib/i18n/config';
 import { localePath } from '@/lib/i18n/paths';
-import { getEngagementModels, getService, getServices, getServicesBySlugs, getUi } from '@/lib/content';
+import { getArticles, getEngagementModels, getService, getServices, getServicesBySlugs, getUi } from '@/lib/content';
 import { pageMetadata } from '@/lib/seo/metadata';
 import { siteUrl } from '@/lib/seo/site-url';
 import { PageHeader } from '@/components/sections/PageHeader';
@@ -36,6 +36,7 @@ export default async function ServicePage({ params }: PageProps<'/[locale]/servi
   const L = ui.services.labels;
   const models = getEngagementModels(locale).filter((m) => s.engagementModels.includes(m.slug));
   const related = getServicesBySlugs(locale, s.related);
+  const articles = getArticles(locale).filter((a) => a.services.includes(s.slug));
   const proposalHref = `${localePath(locale, '/request-proposal')}?service=${s.slug}`;
 
   const sections = [
@@ -45,6 +46,8 @@ export default async function ServicePage({ params }: PageProps<'/[locale]/servi
     { id: 'scope', label: L.scope },
     { id: 'process', label: L.process },
     { id: 'deliverables', label: L.deliverables },
+    { id: 'value', label: L.value },
+    { id: 'nature', label: L.nature },
     { id: 'engagement', label: L.engagement },
     { id: 'boundaries', label: L.boundaries },
     ...(s.faqs.length ? [{ id: 'faq', label: L.faq }] : []),
@@ -120,6 +123,43 @@ export default async function ServicePage({ params }: PageProps<'/[locale]/servi
               </ul>
             </section>
 
+            <section className="content-block" aria-labelledby="value">
+              <h2 id="value">{L.value}</h2>
+              <ul className="check-list">
+                {s.value.map((a) => (
+                  <li key={a}>{a}</li>
+                ))}
+              </ul>
+            </section>
+
+            <section className="content-block" aria-labelledby="nature">
+              <h2 id="nature">{L.nature}</h2>
+              <dl className="nature-list">
+                {s.nature.map((n) => (
+                  <div key={n.kind}>
+                    <dt>{L.natureKinds[n.kind]}</dt>
+                    <dd>{n.text}</dd>
+                  </div>
+                ))}
+              </dl>
+              <p className="note">{L.natureNote}</p>
+            </section>
+
+            {articles.length > 0 && (
+              <section className="content-block" aria-labelledby="articles">
+                <h2 id="articles">{ui.insights.labels.relatedArticles}</h2>
+                <ul className="link-list">
+                  {articles.map((a) => (
+                    <li key={a.slug}>
+                      <Link href={localePath(locale, `/insights/${a.slug}`)} className="text-link">
+                        {a.title}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
+
             <section className="content-block" aria-labelledby="engagement">
               <h2 id="engagement">{L.engagement}</h2>
               <p>{s.engagementNote}</p>
@@ -186,7 +226,11 @@ export default async function ServicePage({ params }: PageProps<'/[locale]/servi
               <ButtonLink href={proposalHref} variant="light" cta={`service-aside-${s.slug}`}>
                 {s.ctaLabel}
               </ButtonLink>
-              <ButtonLink href={localePath(locale, '/contact')} variant="outline-light" cta={`service-aside-consult-${s.slug}`}>
+              <ButtonLink
+                href={localePath(locale, '/contact')}
+                variant="outline-light"
+                cta={`service-aside-consult-${s.slug}`}
+              >
                 {ui.common.ctaConsult}
               </ButtonLink>
             </div>

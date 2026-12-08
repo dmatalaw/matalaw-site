@@ -39,8 +39,8 @@ export const privacyEn: LegalDoc = {
       heading: '3. What information we collect',
       paragraphs: ['Information you give us:'],
       items: [
-        'Contact form: full name, company or organization, role (optional), email, phone (optional), area of interest and a short description of your need.',
-        'Proposal request form: full name, company, email, phone, requested service, engagement type, scope description, timeline and additional details (optional).',
+        'Contact form: full name, business email, area of interest and a short description of your need; and, if you choose to provide them, organization, role, phone, organization type and preferred contact method.',
+        'Proposal request form: full name, organization, business email, requested service, engagement type, scope description and timeline; and, if you choose to provide them, phone, role, organization type, preferred contact method and additional details.',
         'Any information you include when you write to us by email or phone.',
       ],
       after: [
@@ -83,10 +83,10 @@ export const privacyEn: LegalDoc = {
         'Marketing: third-party advertising tools. None are active at present.',
       ],
       after: [
-        'Photographs on this preview version are loaded from the image servers of Unsplash (images.unsplash.com). When a photo loads, your browser connects to those servers, which receive your IP address and basic browser information. Fonts are served from this website and do not contact third parties.',
+        'The website does not load images, fonts or scripts from third-party servers. All of them are served from this website.',
       ],
       pendingNotes: [
-        'If self-hosted photos replace Unsplash before launch, remove the Unsplash paragraph. If any analytics or marketing tool is added, list it here with its provider, purpose and retention.',
+        'If any analytics or marketing tool is added, list it here with its provider, purpose and retention.',
       ],
     },
     {

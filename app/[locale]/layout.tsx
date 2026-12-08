@@ -10,10 +10,13 @@ import { Footer } from '@/components/layout/Footer';
 import { AnalyticsListener } from '@/components/layout/AnalyticsListener';
 import { ConsentBanner } from '@/components/privacy/ConsentBanner';
 import { localePath } from '@/lib/i18n/paths';
+import { JsonLd } from '@/components/ui/JsonLd';
+import { site } from '@/content/site';
 import '@/styles/tokens.css';
 import '@/styles/base.css';
 import '@/styles/components.css';
 import '@/styles/v2.css';
+import '@/styles/v3.css';
 
 export const dynamicParams = false;
 
@@ -46,11 +49,14 @@ export default async function LocaleLayout({ children, params }: LayoutProps<'/[
   const ui = getUi(locale);
   const meta = localeMeta[locale];
 
-  preload(`${process.env.NEXT_PUBLIC_BASE_PATH ?? ''}/fonts/heebo-${locale === 'he' ? 'hebrew' : 'latin'}-wght-normal.woff2`, {
-    as: 'font',
-    type: 'font/woff2',
-    crossOrigin: 'anonymous',
-  });
+  preload(
+    `${process.env.NEXT_PUBLIC_BASE_PATH ?? ''}/fonts/heebo-${locale === 'he' ? 'hebrew' : 'latin'}-wght-normal.woff2`,
+    {
+      as: 'font',
+      type: 'font/woff2',
+      crossOrigin: 'anonymous',
+    },
+  );
 
   return (
     <html lang={meta.htmlLang} dir={meta.dir}>
@@ -70,6 +76,33 @@ export default async function LocaleLayout({ children, params }: LayoutProps<'/[
         <Footer locale={locale} />
         <ConsentBanner t={ui.consent} privacyHref={localePath(locale, '/privacy')} />
         <AnalyticsListener locale={locale} />
+        {/* Site-wide structured data: only facts shown on the site itself (no address, ratings or credentials). */}
+        <JsonLd
+          data={{
+            '@context': 'https://schema.org',
+            '@graph': [
+              {
+                '@type': ['Organization', 'ProfessionalService'],
+                '@id': `${siteUrl}/#organization`,
+                name: 'MataLaw',
+                url: `${siteUrl}${localePath(locale, '/')}`,
+                description: ui.meta.siteDescription,
+                slogan: ui.home.hero.value,
+                knowsAbout: Object.values(ui.pillars).map((p) => p.title),
+                ...(site.publicEmail ? { email: site.publicEmail } : {}),
+                ...(site.phoneE164 ? { telephone: site.phoneE164 } : {}),
+              },
+              {
+                '@type': 'WebSite',
+                '@id': `${siteUrl}/#website`,
+                name: 'MataLaw',
+                url: `${siteUrl}${localePath(locale, '/')}`,
+                inLanguage: meta.htmlLang,
+                publisher: { '@id': `${siteUrl}/#organization` },
+              },
+            ],
+          }}
+        />
       </body>
     </html>
   );

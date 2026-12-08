@@ -21,7 +21,12 @@ export default async function ProposalPage({ params }: PageProps<'/[locale]/requ
   const serviceOptions = getServices(locale).map((s) => ({ value: s.slug, label: s.shortTitle }));
   return (
     <>
-      <PageHeader locale={locale} crumbs={[{ label: ui.proposal.title }]} title={ui.proposal.title} lead={ui.proposal.intro} />
+      <PageHeader
+        locale={locale}
+        crumbs={[{ label: ui.proposal.title }]}
+        title={ui.proposal.title}
+        lead={ui.proposal.intro}
+      />
       <section className="section">
         <div className="container form-layout">
           <div className="form-card">

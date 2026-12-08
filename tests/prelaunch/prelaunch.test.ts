@@ -7,7 +7,7 @@ import * as catalog from '@/content/catalog';
 import { site } from '@/content/site';
 import { isPending } from '@/content/types';
 import { legal as he } from '@/content/he/legal';
-import { articles } from '@/content/he/insights';
+import { articleDefinitions } from '@/content/articles';
 
 function pendingInSite(obj: unknown, path: string[] = [], out: string[] = []): string[] {
   if (isPending(obj)) out.push(`${path.join('.')}: ${obj.note}`);
@@ -25,7 +25,7 @@ describe('prelaunch', () => {
       ...catalog.solutions.filter((s) => !s.approved).map((s) => `solution not approved: ${s.slug}`),
       ...catalog.engagementModels.filter((s) => !s.approved).map((s) => `engagement model not approved: ${s.slug}`),
       ...catalog.offerings.filter((s) => !s.approved).map((s) => `offering not approved: ${s.id}`),
-      ...articles.filter((a) => !a.approved).map((a) => `article not approved: ${a.slug}`),
+      ...articleDefinitions.filter((a) => !a.meta.approved).map((a) => `article awaiting professional sign-off: ${a.meta.slug}`),
       ...Object.entries(he)
         .filter(([, d]) => d.status !== 'approved')
         .map(([k]) => `legal document still draft: ${k}`),

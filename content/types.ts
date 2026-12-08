@@ -11,7 +11,8 @@
  * TypeScript enforces that every catalog entry has text in BOTH languages.
  */
 
-export type Pillar = 'law' | 'technology' | 'risk' | 'integrated';
+/** Service groups (V3 spec §3.3): commercial law, privacy, cyber, GRC and risk. */
+export type Pillar = 'law' | 'privacy' | 'cyber' | 'risk';
 
 export const serviceSlugs = [
   'commercial-corporate-law',
@@ -21,25 +22,27 @@ export const serviceSlugs = [
   'ciso-as-a-service',
   'grc-risk-management',
   'business-continuity',
-  'integrated-solutions',
 ] as const;
 export type ServiceSlug = (typeof serviceSlugs)[number];
 
 export const solutionSlugs = [
-  'small-medium-businesses',
-  'growing-companies',
-  'technology-companies',
-  'complex-organizations',
-  'management-boards',
+  'privacy-program',
+  'cyber-risk-management',
+  'regulatory-advisory',
+  'governance-board-support',
+  'commercial-transactions',
 ] as const;
 export type SolutionSlug = (typeof solutionSlugs)[number];
 
 export const engagementSlugs = [
   'defined-projects',
-  'ongoing-retainer',
-  'outsourced-services',
+  'ongoing-advisory',
+  'legal-retainer',
+  'outsourced-functions',
   'assessments',
+  'implementation-programs',
   'training',
+  'leadership-support',
 ] as const;
 export type EngagementSlug = (typeof engagementSlugs)[number];
 
@@ -142,6 +145,15 @@ export interface ServiceText {
   seo: Seo;
 }
 
+/** The nature of the work in a service (V3 spec §5): advisory vs. assessment vs. implementation etc. */
+export type ServiceNatureKind = 'advisory' | 'assessment' | 'policy' | 'implementation' | 'ongoing' | 'thirdParty';
+export interface ServiceExtraText {
+  /** Business value and management benefit. */
+  value: string[];
+  /** What kinds of work the service can include – and what is done by third parties. */
+  nature: { kind: ServiceNatureKind; text: string }[];
+}
+
 export interface SolutionText {
   title: string;
   shortTitle: string;
@@ -165,21 +177,73 @@ export interface OfferingText {
   model: string;
 }
 
-export type Block = { type: 'p'; text: string } | { type: 'h2'; text: string } | { type: 'ul'; items: string[] };
+/* ------------------------------------------------------------------ */
+/* Knowledge Center (V3)                                               */
+/* ------------------------------------------------------------------ */
 
-export interface Article {
+export const articleCategories = ['privacy', 'cyber-risk', 'governance', 'commercial-law'] as const;
+export type ArticleCategory = (typeof articleCategories)[number];
+
+/**
+ * Article body blocks. Inline links use the syntax [label](/path) for internal pages
+ * (localized automatically) or [label](https://...) for external sources.
+ * `note` blocks make the distinction required by the spec explicit:
+ * law = a legal requirement, practice = recommended practice, opinion = professional opinion.
+ */
+export type ArticleBlock =
+  | { type: 'h2'; id: string; text: string }
+  | { type: 'h3'; text: string }
+  | { type: 'p'; text: string }
+  | { type: 'ul'; items: string[] }
+  | { type: 'ol'; items: string[] }
+  | { type: 'note'; kind: 'law' | 'practice' | 'opinion'; text: string }
+  | { type: 'table'; caption: string; head: string[]; rows: string[][] };
+
+export interface ArticleSource {
+  title: string;
+  publisher: string;
+  /** Publication / version date as stated by the publisher. */
+  date: string;
+  url?: string;
+}
+
+/** Language-neutral article metadata. */
+export interface ArticleMeta {
   /** Shared across languages so the language switcher can find the translation. */
   slug: string;
+  category: ArticleCategory;
+  /** ISO dates. */
+  publishedAt: string;
+  updatedAt: string;
+  /** Date on which every source reference was checked. */
+  sourcesCheckedAt: string;
+  /**
+   * Professional (legal) sign-off by the owner. Articles are shown in production only when approved,
+   * unless NEXT_PUBLIC_SHOW_UNREVIEWED_ARTICLES=true (used for the review copy).
+   */
   approved: boolean;
-  /** ISO date; null until approved and actually published. */
-  publishedAt: string | null;
-  kind: 'article' | 'guide' | 'regulatory-update';
   services: ServiceSlug[];
+  related: string[];
+}
+
+export interface ArticleText {
   title: string;
+  /** Card / listing summary and meta description fallback. */
   excerpt: string;
-  body: Block[];
+  /** Executive summary bullets. */
+  summary: string[];
+  body: ArticleBlock[];
+  sources: ArticleSource[];
   seo: Seo;
 }
+
+export interface ArticleDefinition {
+  meta: ArticleMeta;
+  he: ArticleText;
+  en: ArticleText;
+}
+
+export type Article = ArticleMeta & ArticleText;
 
 export interface LegalSection {
   heading: string;

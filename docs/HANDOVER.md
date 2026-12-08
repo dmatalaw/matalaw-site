@@ -70,3 +70,36 @@
   - Retention periods (inquiries without an engagement, with an engagement, hosting logs).
   - Mailbox security measures and internal access policy.
   - "Last updated" date; remove the Unsplash paragraph once photos are self-hosted.
+
+## Version 3 (branch `v3`)
+
+Version 3 implements `MataLaw_V3_Claude_Code_Improvement_Spec.md` on top of version 2. Versions 1 and 2 are unchanged and remain deployed.
+
+### Owner confirmation checklist (spec §16)
+
+Nothing below is published until the owner confirms it.
+
+- [ ] **Professional profile.** Name, title, education (LLB, MBA, BSc), years of experience, former roles (CIO, CISO, PMO) and professional memberships. The About page currently describes the approach only.
+- [ ] **Legal entity and provider identity.** Who contracts with clients and the registration details (also needed in the privacy policy and legal notice).
+- [ ] **Contact details.** Public email, phone and address in `content/site.ts`.
+- [ ] **Knowledge Center sign-off.** Each of the 12 articles has `approved: false` in `content/articles/*.ts`. Sources were checked on 8 December 2026; a professional (legal) review is still required. Set `approved: true` per article after review. Production builds show only approved articles unless `NEXT_PUBLIC_SHOW_UNREVIEWED_ARTICLES=true`.
+- [ ] **Legal documents.** Privacy policy, terms, accessibility statement and legal notice remain drafts pending professional review.
+- [ ] **Service descriptions.** Confirm the seven services, the five solutions and the eight engagement models describe what is actually offered, including the boundaries (what is not included).
+- [ ] **Photos.** Add only photos with rights and approval.
+- [ ] **Cookie banner.** Kept because it was requested earlier. The site currently uses only necessary storage, so a banner is not strictly required; keep it if analytics or marketing tools will be added.
+
+### Build flags
+
+| Variable | Effect |
+|---|---|
+| `NEXT_PUBLIC_SITE_MODE=production` | Hides placeholders, draft badges and the preview banner |
+| `NEXT_PUBLIC_NOINDEX=true` | Adds `noindex` and a disallow-all `robots.txt` (used for the review copy) |
+| `NEXT_PUBLIC_SHOW_UNREVIEWED_ARTICLES=true` | Shows articles that await sign-off, with a "review copy" note on each |
+
+Review copy deployment:
+
+```
+NEXT_PUBLIC_SITE_MODE=production NEXT_PUBLIC_NOINDEX=true NEXT_PUBLIC_SHOW_UNREVIEWED_ARTICLES=true \
+NEXT_PUBLIC_BASE_PATH=/matalaw-site/v3 NEXT_PUBLIC_SITE_URL=https://dmatalaw.github.io/matalaw-site/v3 \
+node scripts/build-static.mjs
+```

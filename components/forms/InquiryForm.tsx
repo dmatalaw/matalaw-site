@@ -4,7 +4,9 @@ import Link from 'next/link';
 import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import type { UI } from '@/content/he/ui';
 import {
+  contactMethodOptions,
   engagementTypeOptions,
+  orgTypeOptions,
   schemas,
   timelineOptions,
   validateInquiry,
@@ -66,7 +68,7 @@ export function InquiryForm({ type, locale, t, serviceOptions, privacyHref, newT
     // Pre-select a service passed as ?service=slug (from a service page CTA).
     const pre = new URLSearchParams(window.location.search).get('service');
     const field = type === 'proposal' ? 'service' : 'interest';
-    if (pre && serviceOptions.some((o) => o.value === pre)) setValues((v) => ({ ...v, [field]: pre }));
+    if (pre && (pre === 'general' || pre === 'leadership' || serviceOptions.some((o) => o.value === pre))) setValues((v) => ({ ...v, [field]: pre }));
   }, [type, serviceOptions]);
 
   const set = (name: string, value: string | boolean) => {
@@ -245,7 +247,14 @@ export function InquiryForm({ type, locale, t, serviceOptions, privacyHref, newT
     </div>
   );
 
-  const services = [...serviceOptions, { value: 'other', label: t.otherOption }];
+  const services = [
+    { value: 'general', label: t.topics.general },
+    ...serviceOptions,
+    { value: 'leadership', label: t.topics.leadership },
+    { value: 'other', label: t.otherOption },
+  ];
+  const orgTypes = orgTypeOptions.map((o) => ({ value: o, label: t.orgTypes[o] }));
+  const contactMethods = contactMethodOptions.map((o) => ({ value: o, label: t.contactMethods[o] }));
   const [ackBefore, ackAfter] = t.fields.privacyAck.split('{privacyLink}');
 
   return (
@@ -274,7 +283,10 @@ export function InquiryForm({ type, locale, t, serviceOptions, privacyHref, newT
         {textField('fullName', { autoComplete: 'name' })}
         {textField('organization', { autoComplete: 'organization' })}
       </div>
-      {type === 'contact' && textField('role', { autoComplete: 'organization-title' })}
+      <div className="form__row">
+        {textField('role', { autoComplete: 'organization-title' })}
+        {select('orgType', orgTypes)}
+      </div>
       <div className="form__row">
         {textField('email', { type: 'email', autoComplete: 'email', ltr: true })}
         {textField('phone', { type: 'tel', autoComplete: 'tel', ltr: true, hint: t.hints.phone })}
@@ -284,6 +296,7 @@ export function InquiryForm({ type, locale, t, serviceOptions, privacyHref, newT
         <>
           {select('interest', services)}
           {textArea('message', t.hints.message)}
+          {select('contactMethod', contactMethods)}
         </>
       ) : (
         <>
@@ -322,6 +335,7 @@ export function InquiryForm({ type, locale, t, serviceOptions, privacyHref, newT
             timelineOptions.map((o) => ({ value: o, label: t.timelines[o] })),
           )}
           {textArea('additional')}
+          {select('contactMethod', contactMethods)}
         </>
       )}
 

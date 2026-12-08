@@ -26,7 +26,7 @@ export default async function ServicesPage({ params }: PageProps<'/[locale]/serv
   if (!isLocale(locale)) notFound();
   const ui = getUi(locale);
   const services = getServices(locale);
-  const pillars: Pillar[] = ['law', 'technology', 'risk', 'integrated'];
+  const pillars: Pillar[] = ['law', 'privacy', 'cyber', 'risk'];
 
   return (
     <>

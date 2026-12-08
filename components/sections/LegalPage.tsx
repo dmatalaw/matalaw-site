@@ -1,3 +1,4 @@
+import { previewMode } from '@/lib/content/mode';
 import type { Locale } from '@/lib/i18n/config';
 import { getLegal, getUi } from '@/lib/content';
 import type { LegalDocKey } from '@/content/types';
@@ -17,7 +18,7 @@ export function LegalPage({ locale, docKey }: { locale: Locale; docKey: LegalDoc
         crumbs={[{ label: doc.title }]}
         title={doc.title}
         lead={doc.intro}
-        meta={doc.status === 'draft' ? <span className="draft-badge">{ui.common.draftLabel}</span> : undefined}
+        meta={previewMode && doc.status === 'draft' ? <span className="draft-badge">{ui.common.draftLabel}</span> : undefined}
       />
       <section className="section section--white">
         <div className="container container--narrow">

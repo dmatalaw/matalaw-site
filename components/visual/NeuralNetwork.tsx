@@ -2,7 +2,6 @@
 
 import { useEffect, useRef } from 'react';
 import type * as THREE from 'three';
-import { playHum } from '@/lib/visual/network-sound';
 
 /**
  * Animated 3D neural network (three.js, WebGL).
@@ -141,7 +140,7 @@ export function NeuralNetwork({
       const outgoing = new Map<number, number[]>();
       links.forEach(([i], k) => outgoing.set(i, [...(outgoing.get(i) ?? []), k]));
       const signalCount = ambient ? 30 : 48;
-      const signals = Array.from({ length: signalCount }, () => ({ link: 0, t: Math.random(), speed: 0, sounded: false }));
+      const signals = Array.from({ length: signalCount }, () => ({ link: 0, t: Math.random(), speed: 0 }));
       const firstLayer = nodes.map((n, i) => (n.layer === 0 ? i : -1)).filter((i) => i >= 0);
       const startSignal = (s: (typeof signals)[number], from?: number) => {
         const origin = from ?? firstLayer[Math.floor(Math.random() * firstLayer.length)];
@@ -149,7 +148,6 @@ export function NeuralNetwork({
         if (!options?.length) return startSignal(s);
         s.link = options[Math.floor(Math.random() * options.length)];
         s.t = 0;
-        s.sounded = false;
         s.speed = 0.1 + Math.random() * 0.1; // slow, calm impulses (about 5–10 s per link)
       };
       signals.forEach((s) => {
@@ -157,7 +155,6 @@ export function NeuralNetwork({
         const origins = [...outgoing.keys()];
         startSignal(s, origins[Math.floor(Math.random() * origins.length)]);
         s.t = Math.random();
-        s.sounded = s.t > GROW_FROM;
       });
       const sigGeo = new THREE.BufferGeometry();
       const sigPos = new Float32Array(signalCount * 3);
@@ -234,15 +231,9 @@ export function NeuralNetwork({
         signals.forEach((s, k) => {
           s.t += dt * s.speed;
           const j = links[s.link][1];
-          // The target node's light grows as the impulse approaches (last part of the link)…
+          // The target node's light grows as the impulse approaches (last part of the link).
           if (s.t > GROW_FROM) {
             nodeGlow[j] = Math.max(nodeGlow[j], Math.min(1, (s.t - GROW_FROM) / (1 - GROW_FROM)));
-            if (!s.sounded) {
-              s.sounded = true;
-              // …and the hum swells over the same time, then fades exactly as the glow decays.
-              if (!ambient && !reduced)
-                playHum((1 - GROW_FROM) / s.speed, 1 / GLOW_DECAY, nodes[j].layer / Math.max(1, layerSizes.length - 1));
-            }
           }
           if (s.t >= 1) {
             nodeGlow[j] = 1;

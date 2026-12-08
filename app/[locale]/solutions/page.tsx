@@ -1,29 +1,25 @@
-import type { Metadata } from "next";
-import { notFound } from "next/navigation";
-import { isLocale } from "@/lib/i18n/config";
-import { localePath } from "@/lib/i18n/paths";
-import { getSolutions, getUi } from "@/lib/content";
-import { pageMetadata } from "@/lib/seo/metadata";
-import { PageHeader } from "@/components/sections/PageHeader";
-import { StockPhoto } from "@/components/ui/StockPhoto";
-import { CtaBand } from "@/components/sections/CtaBand";
-import { LinkCard } from "@/components/cards/LinkCard";
+import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
+import { isLocale } from '@/lib/i18n/config';
+import { localePath } from '@/lib/i18n/paths';
+import { getSolutions, getUi } from '@/lib/content';
+import { pageMetadata } from '@/lib/seo/metadata';
+import { PageHeader } from '@/components/sections/PageHeader';
+import { HeroVisual } from '@/components/sections/HeroVisual';
+import { CtaBand } from '@/components/sections/CtaBand';
+import { LinkCard } from '@/components/cards/LinkCard';
 
-export async function generateMetadata({
-  params,
-}: PageProps<"/[locale]/solutions">): Promise<Metadata> {
+export async function generateMetadata({ params }: PageProps<'/[locale]/solutions'>): Promise<Metadata> {
   const { locale } = await params;
   if (!isLocale(locale)) return {};
   return pageMetadata({
     locale,
-    path: "/solutions",
+    path: '/solutions',
     ...getUi(locale).solutions.seo,
   });
 }
 
-export default async function SolutionsPage({
-  params,
-}: PageProps<"/[locale]/solutions">) {
+export default async function SolutionsPage({ params }: PageProps<'/[locale]/solutions'>) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
   const ui = getUi(locale);
@@ -34,14 +30,7 @@ export default async function SolutionsPage({
         crumbs={[{ label: ui.nav.solutions }]}
         title={ui.solutions.title}
         lead={ui.solutions.intro}
-        media={
-          <StockPhoto
-            locale={locale}
-            photo="workshop"
-            ratio="16 / 10"
-            priority
-          />
-        }
+        media={<HeroVisual tone="light" labels={ui.circles} />}
       />
       <section className="section section--white">
         <div className="container grid grid--3">
