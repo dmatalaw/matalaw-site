@@ -1,0 +1,7 @@
+:HL["/matalaw-site/v3/_next/static/chunks/010f830nv-ky9.css","style"]
+:HL["/matalaw-site/v3/_next/static/chunks/217vzhli9epai.css","style"]
+:HL["/matalaw-site/v3/fonts/heebo-hebrew-wght-normal.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+3:[["children",{"s":"__PAGE__","h":160}]]
+2:[["children",{"s":"privacy","h":64,"c":"$Q3"}]]
+1:[["children",{"s":{"n":"locale","t":"d","k":"he","s":[]},"h":131120,"c":"$Q2"}]]
+0:{"b":"rf8T59pajUzc88yAUWkeR","t":{"t":{"s":"","h":262224,"c":"$Q1"}}}
