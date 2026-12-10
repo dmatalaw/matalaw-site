@@ -1,8 +1,8 @@
-:HL["/matalaw-site/v4/_next/static/chunks/3a6tlv68kgkgg.css","style"]
+:HL["/matalaw-site/v4/_next/static/chunks/0efnxznezqikc.css","style"]
 :HL["/matalaw-site/v4/_next/static/chunks/0v7kpwf2x7wsp.css","style"]
 :HL["/matalaw-site/v4/fonts/heebo-hebrew-wght-normal.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 4:[["children",{"s":"__PAGE__","h":160}]]
 3:[["children",{"s":{"n":"slug","t":"d","k":"gdpr-vs-israeli-privacy-law","s":["category","faq"]},"h":131168,"c":"$Q4"}]]
 2:[["children",{"s":"insights","h":262208,"c":"$Q3"}]]
 1:[["children",{"s":{"n":"locale","t":"d","k":"he","s":[]},"h":393264,"c":"$Q2"}]]
-0:{"b":"hEJ8NSvqje1Z0S-6AodGC","t":{"t":{"s":"","h":262224,"c":"$Q1"}}}
+0:{"b":"zBD0Y6PicEvFT5MRbDnGi","t":{"t":{"s":"","h":262224,"c":"$Q1"}}}

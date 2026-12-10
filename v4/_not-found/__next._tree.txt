@@ -1,4 +1,4 @@
-:HL["/matalaw-site/v4/_next/static/chunks/3a6tlv68kgkgg.css","style"]
+:HL["/matalaw-site/v4/_next/static/chunks/0efnxznezqikc.css","style"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"/_not-found","h":96,"c":"$Q2"}]]
-0:{"b":"hEJ8NSvqje1Z0S-6AodGC","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"zBD0Y6PicEvFT5MRbDnGi","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
