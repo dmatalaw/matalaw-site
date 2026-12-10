@@ -11,6 +11,7 @@ import { bcpDrp } from './bcp-drp';
 import { supplierRisk } from './supplier-risk';
 import { saas } from './saas';
 import { boardReporting } from './board-reporting';
+import { enrich } from './case-law';
 
 /**
  * Knowledge Center registry (V3). Order here is the reading order used for previous/next navigation.
@@ -30,4 +31,4 @@ export const articleDefinitions: ArticleDefinition[] = [
   supplierRisk,
   saas,
   boardReporting,
-];
+].map(enrich);

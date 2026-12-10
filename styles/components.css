@@ -1580,3 +1580,13 @@
   color: var(--color-accent-strong);
   overflow-wrap: anywhere;
 }
+.article-quote {
+  margin-block: 0 var(--sp-6);
+}
+.article-quote .quote {
+  background: var(--color-accent-soft);
+  box-shadow: none;
+}
+.article-quote .fineprint {
+  margin-block-start: var(--sp-2);
+}

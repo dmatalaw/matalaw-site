@@ -2,6 +2,8 @@ import type { Locale } from '@/lib/i18n/config';
 import { getUi } from '@/lib/content';
 import type { ArticleBlock } from '@/content/types';
 import { RichText } from './RichText';
+import { QuoteFigure } from '@/components/sections/HumanSections';
+import { quotes, showQuotes } from '@/content/quotes';
 
 /** Renders the structured body of a Knowledge Center article. */
 export function ArticleBody({ locale, blocks }: { locale: Locale; blocks: ArticleBlock[] }) {
@@ -35,6 +37,16 @@ export function ArticleBody({ locale, blocks }: { locale: Locale; blocks: Articl
                   </li>
                 ))}
               </Tag>
+            );
+          }
+          case 'quote': {
+            const q = quotes.find((x) => x.id === b.id);
+            if (!showQuotes || !q) return null;
+            return (
+              <div key={i} className="article-quote">
+                <QuoteFigure locale={locale} quote={q} />
+                <p className="fineprint">{getUi(locale).home.quotes.disclaimer}</p>
+              </div>
             );
           }
           case 'note':

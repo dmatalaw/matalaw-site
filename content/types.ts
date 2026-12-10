@@ -197,7 +197,9 @@ export type ArticleBlock =
   | { type: 'ul'; items: string[] }
   | { type: 'ol'; items: string[] }
   | { type: 'note'; kind: 'law' | 'practice' | 'opinion'; text: string }
-  | { type: 'table'; caption: string; head: string[]; rows: string[][] };
+  | { type: 'table'; caption: string; head: string[]; rows: string[][] }
+  /** V4: a verified quote from content/quotes.ts, by id. */
+  | { type: 'quote'; id: string };
 
 export interface ArticleSource {
   title: string;
