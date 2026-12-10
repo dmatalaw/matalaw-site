@@ -16,6 +16,7 @@ import { NeuralNetwork } from '@/components/visual/NeuralNetwork';
 import { LinkCard } from '@/components/cards/LinkCard';
 import { ArticleCard } from '@/components/cards/ArticleCard';
 import type { Pillar } from '@/content/types';
+import { Promises, QuotesSection, Situations, Testimonials } from '@/components/sections/HumanSections';
 
 export async function generateMetadata({ params }: PageProps<'/[locale]'>): Promise<Metadata> {
   const { locale } = await params;
@@ -66,7 +67,10 @@ export default async function HomePage({ params }: PageProps<'/[locale]'>) {
         </div>
       </section>
 
-      {/* 2. Integrated approach */}
+      {/* 2. Sound familiar? (V4) */}
+      <Situations locale={locale} />
+
+      {/* 2b. Integrated approach */}
       <section className="section section--white" aria-labelledby="integrated-title">
         <div className="container split">
           <div className="split__text">
@@ -139,6 +143,12 @@ export default async function HomePage({ params }: PageProps<'/[locale]'>) {
         </div>
       </section>
 
+      {/* 3b. Working with us (V4) */}
+      <Promises locale={locale} />
+
+      {/* 3c. Verified quotes from business leaders (V4) */}
+      <QuotesSection locale={locale} ids={['buffett-reputation', 'chambers-hacked', 'dimon-cyber', 'buffett-tide']} />
+
       {/* 4. Who we help */}
       <section className="section section--white" aria-labelledby="audience-title">
         <div className="container">
@@ -169,6 +179,9 @@ export default async function HomePage({ params }: PageProps<'/[locale]'>) {
           <p className="process-note">{h.processNote}</p>
         </div>
       </section>
+
+      {/* 5b. Client testimonials: real ones only (V4) */}
+      <Testimonials locale={locale} />
 
       {/* 6. Engagement models */}
       {models.length > 0 && (

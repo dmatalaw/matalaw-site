@@ -30,6 +30,8 @@ export function pageMetadata({ locale, path, title, description, type = 'website
   if (existing.includes(xDefault)) languages['x-default'] = `${siteUrl}${xDefault}`;
 
   const canonical = `${siteUrl}${localePath(locale, path)}`;
+  // Share image (V4): without it, links shared on WhatsApp, LinkedIn or X show no preview.
+  const ogImage = { url: `${siteUrl}/og/og-${locale}.png`, width: 1200, height: 630, alt: title };
   return {
     title: { absolute: title },
     description,
@@ -42,8 +44,9 @@ export function pageMetadata({ locale, path, title, description, type = 'website
       siteName: 'MataLaw',
       locale: localeMeta[locale].ogLocale,
       alternateLocale: locales.filter((l) => l !== locale).map((l) => localeMeta[l].ogLocale),
+      images: [ogImage],
     },
-    twitter: { card: 'summary_large_image', title, description },
+    twitter: { card: 'summary_large_image', title, description, images: [ogImage.url] },
     // Preview builds must never be indexed.
     robots: noindexSite || noindex ? { index: false, follow: false } : { index: true, follow: true },
   };

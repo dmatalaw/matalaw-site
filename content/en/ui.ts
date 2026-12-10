@@ -18,9 +18,9 @@ export const ui: UI = {
     learnMore: 'Learn more',
     readMore: 'Read more',
     viewAll: 'View all',
-    ctaConsult: 'Schedule an Introductory Discussion',
-    ctaProposal: 'Request a Personalized Proposal',
-    ctaExplore: 'Explore Our Services',
+    ctaConsult: 'Book an introductory call',
+    ctaProposal: 'Request a tailored proposal',
+    ctaExplore: 'How we can help',
     previewBanner: 'Preview version – content is pending review and approval and is not for publication.',
     pendingLabel: 'Pending',
     draftLabel: 'Draft – pending professional review',
@@ -67,18 +67,18 @@ export const ui: UI = {
     },
     hero: {
       eyebrow: 'MataLaw | Law. Technology. Risk Management.',
-      title: 'One business perspective. Better control over organizational exposure.',
+      title: 'You are building a business. We help make sure risk doesn’t stop it.',
       body: [
-        'Organizations operate across interconnected legal, technological, regulatory and management challenges. These risks do not exist in isolation and require an integrated perspective.',
-        'MataLaw combines commercial and corporate legal advisory, privacy, information security, cyber, corporate governance and risk management. We help businesses and leadership teams understand exposure, prioritize action and develop practical solutions aligned with their operations.',
+        'A contract signed under end-of-quarter pressure. A customer database that grew faster than the policies around it. A cloud supplier nobody really checked. That is how most exposure is created – not through negligence, but through workload.',
+        'At MataLaw we bring law, technology and risk management into one conversation, and turn them into a clear plan of action – in your language, at your pace and at a scope that fits.',
       ],
       value: 'Identify exposure. Set direction. Drive implementation.',
     },
     integrated: {
       title: 'Not another isolated fix for each risk',
       body: [
-        'A commercial agreement, data protection, system security, management accountability and regulatory requirements all affect one another.',
-        'MataLaw offers an integrated approach that lets management see the wider picture, understand the business implications and make well-founded decisions.',
+        'The lawyer reviews the contract, IT reviews the system, and someone else owns privacy. Each sees part of the picture – and the real exposure usually sits in the gaps between them.',
+        'We look at all the pieces together and give management one picture: what the risk is, what it means for the business, and what to do first.',
       ],
       center: 'Informed business decisions',
       model: {
@@ -90,7 +90,7 @@ export const ui: UI = {
     },
     servicesTitle: 'Services',
     servicesIntro:
-      'Each service can be engaged on its own or combined with others. The scope is defined after an initial needs assessment.',
+      'You can start with one focused service or combine several. Either way, the scope is set only after we understand what you actually need.',
     serviceCards: {
       law: {
         who: 'Businesses, management teams and growing companies with ongoing commercial activity.',
@@ -113,7 +113,71 @@ export const ui: UI = {
         deliverables: 'Risk register, control framework, BCP/DRP, KPIs/KRIs and board reporting.',
       },
     },
-    serviceLabels: { who: 'Typically for', problem: 'Addresses', deliverables: 'Typical deliverables' },
+    serviceLabels: { who: 'Who it’s for', problem: 'What it solves', deliverables: 'What you get' },
+    situations: {
+      title: 'Sound familiar?',
+      intro: 'A few common situations that managers face. If one of them sounds familiar, it is a good place to start the conversation.',
+      note: 'These examples are illustrative only and do not describe any particular client.',
+      helpLabel: 'How we help',
+      items: [
+        {
+          scene: 'A major customer sent a long security and privacy questionnaire, and the deal is waiting on your answers.',
+          help: 'We work out what is really being asked, answer it accurately, and build the foundations so next time is not a scramble.',
+          href: '/services/cybersecurity',
+          link: 'Cyber & Information Security',
+        },
+        {
+          scene: 'Amendment 13 to the Privacy Protection Law is already in force, and you are not sure what applies to you or who owns it.',
+          help: 'We map your data, identify the material gaps and build a prioritized work plan – without stopping the business.',
+          href: '/services/privacy-data-protection',
+          link: 'Privacy & Data Protection',
+        },
+        {
+          scene: 'You signed with a software supplier, and only when something went wrong did you find out what the contract didn’t say.',
+          help: 'We review your key agreements before they are tested for real: liability, security, availability and exit.',
+          href: '/services/commercial-corporate-law',
+          link: 'Commercial & Corporate Law',
+        },
+        {
+          scene: 'The board asks “are we protected?”, and there is no answer you can present in five minutes.',
+          help: 'We build a clear risk picture and reporting that management can actually make decisions on.',
+          href: '/leadership',
+          link: 'Leadership & Boards',
+        },
+      ],
+    },
+    promisesTitle: 'What working with us is like',
+    promises: [
+      {
+        title: 'We speak business',
+        body: 'No unnecessary legal or technical jargon. Every recommendation comes with a plain explanation of why it matters to your business.',
+      },
+      {
+        title: 'You know what you’re agreeing to',
+        body: 'Before we start you receive a written proposal: what we will do, what you will get, the timeline – and what is not included.',
+      },
+      {
+        title: 'We start with what really matters',
+        body: 'Not a shopping list of requirements, but priorities that fit your risk, your budget and your stage of growth.',
+      },
+      {
+        title: 'One point of contact for every angle',
+        body: 'Law, technology and risk management are coordinated together, so nothing falls between the cracks.',
+      },
+    ],
+    quotes: {
+      title: 'What business leaders say about risk and reputation',
+      intro: 'Legal, technology and reputational risk is not a technical matter – it is a leadership matter. Here is how some of the best-known leaders in global business have put it.',
+      original: 'Original',
+      source: 'Source',
+      disclaimer:
+        'Quotes are taken from public sources. The speakers have no connection to MataLaw, and quoting them does not imply any recommendation or endorsement of its services.',
+    },
+    testimonials: {
+      title: 'What clients say',
+      placeholder:
+        'Real client testimonials only: with the client’s written consent to publish their name and words, and subject to the Israel Bar Advertising Rules. This area appears in the preview only and will not appear on the live site until testimonials are added.',
+    },
     audienceTitle: 'Who we help',
     audienceIntro:
       'The appropriate scope is determined after an initial needs assessment. Not every service is right for every organization.',
@@ -141,25 +205,16 @@ export const ui: UI = {
       },
     ],
     processTitle: 'From insight to action plan',
-    processIntro: 'A consistent five-step framework, adapted to the scope and complexity of each organization.',
+    processIntro: 'Five clear steps, so you always know where things stand and what comes next.',
     process: [
+      { title: 'Getting to know the business', body: 'We start with a conversation: what you do, what worries you and where you want to go.' },
       {
-        title: 'Diagnosis and understanding the business',
-        body: 'Understand the organization, its operating environment, stakeholders and needs.',
+        title: 'Mapping the exposure',
+        body: 'We review the legal, technology, regulatory and management angles – and what they mean for the business.',
       },
-      {
-        title: 'Identifying and assessing exposure',
-        body: 'Review legal, technological, regulatory and management exposure.',
-      },
-      { title: 'Prioritization and action plan', body: 'Define objectives, ownership, priorities and resources.' },
-      {
-        title: 'Supporting implementation',
-        body: 'Help advance the plan and coordinate the relevant role holders and providers.',
-      },
-      {
-        title: 'Monitoring and reporting over time',
-        body: 'Review progress, gaps and changes in the business environment.',
-      },
+      { title: 'Setting priorities', body: 'What is urgent, what is important and what can wait – with owners, resources and a timeline.' },
+      { title: 'Supporting implementation', body: 'We stay with you through delivery and coordinate the people and suppliers involved.' },
+      { title: 'Checking that it works', body: 'Monitoring and reporting over time, and updating the plan as the business or regulation changes.' },
     ],
     processNote:
       'MataLaw provides advisory, oversight, coordination and implementation support. Technical work such as penetration testing, certification audits or system configuration is carried out by specialist providers where needed.',
@@ -170,8 +225,8 @@ export const ui: UI = {
     insightsIntro: 'In-depth articles on privacy, cyber, governance, risk management and commercial law.',
     insightsEmpty: 'Content will be published soon.',
     finalCta: {
-      title: "Let's build the next step together",
-      body: "Tell us about your organization and the challenge you are facing. We'll define the need, review the options and prepare a personalized proposal aligned with the scope of your operations and your business objectives.",
+      title: 'What is on your mind today?',
+      body: 'Tell us in a few sentences what is going on – no legal drafting needed. We will get back to you for an introductory call, work out together what is really needed, and send you a written, tailored proposal with no obligation.',
     },
   },
   services: {
@@ -197,9 +252,9 @@ export const ui: UI = {
       faq: 'Frequently asked questions',
       related: 'Related services',
       inThisPage: 'On this page',
-      ctaTitle: 'Want to check the fit?',
+      ctaTitle: 'Want to see if this fits?',
       ctaBody:
-        'Tell us about your need. After an initial call we will define the scope together and send a tailored proposal.',
+        'Tell us what is going on. A short introductory call helps us understand the need, and then you receive a written proposal with a defined scope.',
       value: 'Business value',
       nature: 'Nature of the work',
       natureKinds: {
@@ -360,10 +415,10 @@ export const ui: UI = {
         'MataLaw connects commercial and corporate law with technology, information security, privacy, governance and risk management – helping organizations understand exposure and act on it.',
     },
     title: 'About MataLaw',
-    lead: 'Legal, technological and management challenges require an integrated perspective.',
+    lead: 'Behind every exposure are people: a manager who has to decide, a team that is already stretched, and customers who trust you to keep their data safe.',
     missionTitle: 'Mission and approach',
     paragraphs: [
-      'MataLaw is built on the understanding that legal, technological and management challenges require an integrated perspective.',
+      'MataLaw is built on a simple observation: the problems that worry leadership teams do not arrive sorted by profession. A contract, a system and a supplier are often part of the same story – so someone needs to see all of it.',
       'Its approach connects commercial and corporate legal work with experience and understanding in technology, information security, privacy, governance and risk management.',
       'The objective is to help organizations and leadership teams understand their exposure, make informed decisions and translate those decisions into practical processes and action plans.',
       'Every engagement begins with an understanding of the organization and its business objectives, followed by the identification and prioritization of relevant risks and the development of practical, accountable solutions.',
@@ -413,8 +468,9 @@ export const ui: UI = {
         'Board-level privacy and cyber briefings, risk reviews, dashboards, governance frameworks and resilience planning for CEOs, boards and senior management.',
     },
     eyebrow: 'For CEOs, boards, directors, CFOs, CIOs, CISOs and senior management',
-    title: 'Risk management is a leadership responsibility – not only a professional task.',
+    title: 'The question “are we protected?” always ends up on the leadership table. It should have an answer.',
     lead: 'Management teams and boards make decisions amid legal, technological, regulatory and business exposure. MataLaw helps build a clear risk picture, strengthen governance and control mechanisms, and connect risk to the business decision.',
+    quoteTitle: 'Preparation, not prediction',
     whyTitle: 'Why it matters',
     why: [
       'Boards and management are expected to oversee material risks, including privacy, information security and business continuity, and to be able to show how they did so.',
@@ -503,12 +559,12 @@ export const ui: UI = {
   },
   contact: {
     seo: {
-      title: 'Contact MataLaw | Schedule an Introductory Discussion',
+      title: 'Contact MataLaw | Book an Introductory Call',
       description:
         'Contact MataLaw about commercial law, privacy and DPO, cyber, CISO and GRC, or management and board advisory.',
     },
     title: 'Contact',
-    intro: 'Tell us briefly what you need. We will get back to you to schedule an introductory discussion.',
+    intro: 'Tell us in a few sentences what is on your mind. No legal drafting needed, and you don’t need to know which service fits – that is what the introductory call is for.',
     detailsTitle: 'Contact details',
     email: 'Email',
     phone: 'Phone',
@@ -605,7 +661,7 @@ export const ui: UI = {
     },
     success: {
       title: 'Inquiry received',
-      body: 'Thank you. Your inquiry was sent successfully and we will get back to you shortly.',
+      body: 'Thank you for getting in touch. We have your details and will get back to you shortly to arrange an introductory call.',
     },
     failure: {
       generic:

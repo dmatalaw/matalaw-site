@@ -149,7 +149,7 @@ export const services: Record<ServiceSlug, ServiceText> = {
 
   'dpo-as-a-service': {
     title: 'DPO as a Service – ממונה הגנת פרטיות במיקור חוץ',
-    shortTitle: 'DPO as a Service',
+    shortTitle: 'ממונה פרטיות (DPO) במיקור חוץ',
     cardSummary: 'ליווי מתמשך בתפקיד ממונה הגנת פרטיות, ככל שהשירות מוצע והוגדר בהתאם לדין ולצרכי הארגון.',
     headline: 'פונקציית DPO מקצועית ומתמשכת, בלי לגייס תפקיד במשרה מלאה.',
     intro: 'ליווי ממונה הגנת פרטיות (DPO) במיקור חוץ, ככל שהשירות מוצע והוגדר בהתאם לדין. התפקיד מתמקד בפיקוח, בייעוץ ובבקרה על עיבוד מידע אישי בארגון.',
@@ -285,7 +285,7 @@ export const services: Record<ServiceSlug, ServiceText> = {
 
   'ciso-as-a-service': {
     title: 'CISO as a Service – מנהל אבטחת מידע במיקור חוץ',
-    shortTitle: 'CISO as a Service',
+    shortTitle: 'מנהל אבטחת מידע (CISO) במיקור חוץ',
     cardSummary: 'ליווי ניהולי-טכנולוגי מתמשך בתפקיד מנהל אבטחת מידע, ככל שהשירות מוצע בפועל.',
     headline: 'הובלה ניהולית של אבטחת המידע, בהיקף שמתאים לארגון.',
     intro: 'ליווי ניהולי-טכנולוגי בתפקיד מנהל אבטחת מידע (CISO) במיקור חוץ, ככל שהשירות מוצע. השירות מתמקד בממשל, בתוכנית עבודה, בניהול סיכונים ובדיווח להנהלה.',
@@ -415,7 +415,7 @@ export const services: Record<ServiceSlug, ServiceText> = {
 
   'business-continuity': {
     title: 'המשכיות עסקית והתאוששות מאסון',
-    shortTitle: 'BCP ו-DRP',
+    shortTitle: 'המשכיות עסקית והתאוששות',
     cardSummary: 'תוכניות המשכיות עסקית (BCP) והתאוששות מאסון (DRP), כולל היבטי ספקים קריטיים והתקשרויות.',
     headline: 'להיות מוכנים לשיבוש – לפני שהוא קורה.',
     intro: 'BCP – Business Continuity Planning ו-DRP – Disaster Recovery Planning. בניית תוכניות המאפשרות לארגון להמשיך לפעול ולהתאושש לאחר שיבוש, תוך התייחסות לספקים, לחוזים ולמערכות קריטיות.',

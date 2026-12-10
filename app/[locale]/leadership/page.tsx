@@ -9,6 +9,7 @@ import { PageHeader } from '@/components/sections/PageHeader';
 import { HeroVisual } from '@/components/sections/HeroVisual';
 import { SectionHead } from '@/components/sections/SectionHead';
 import { CtaBand } from '@/components/sections/CtaBand';
+import { InlineQuote } from '@/components/sections/HumanSections';
 import { ArticleCard } from '@/components/cards/ArticleCard';
 import { ButtonLink } from '@/components/ui/ButtonLink';
 
@@ -57,6 +58,8 @@ export default async function LeadershipPage({ params }: PageProps<'/[locale]/le
           ))}
         </div>
       </section>
+
+      <InlineQuote locale={locale} id="buffett-noah" title={l.quoteTitle} />
 
       <section className="section" aria-labelledby="topics-title">
         <div className="container">
