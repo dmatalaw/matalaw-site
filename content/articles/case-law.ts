@@ -12,14 +12,132 @@ import { getQuote } from '../quotes';
  */
 const CHECKED = '2026-12-10';
 
+type Impact = 'gdpr' | 'delaware' | 'sec';
 interface Case {
+  /** 'il' = Israeli court or regulator. Foreign decisions must say when they affect Israeli clients. */
+  scope: 'il' | Impact;
   he: { cite: string; holding: string; meaning: string };
   en: { cite: string; holding: string; meaning: string };
   source: ArticleSource;
 }
 
 export const cases = {
+  kalansua: {
+    scope: 'il',
+    he: {
+      cite: `עס"ק (ארצי) 7541-04-14 ההסתדרות הכללית החדשה – מרחב המשולש הדרומי נ' עיריית קלנסואה (פורסם 15.3.2017)`,
+      holding: `בית הדין הארצי לעבודה קבע שחיוב עובדים להחתים נוכחות בשעון ביומטרי (טביעת אצבע וכדומה) פוגע בפרטיותם ובאוטונומיה שלהם. שימוש כזה מותר רק בהסכמה מדעת וחופשית של העובד, או כשהחוק מתיר אותו. בית הדין הכיר בפררוגטיבה הניהולית של המעסיק, אבל מצא שהחובה אינה מידתית כשיש חלופות פוגעניות פחות, כמו מצלמה מעל השעון או כרטיס שאינו שומר מידע ביומטרי. הסכמה תהיה תקפה אם ניתנה בכתב, בלי לחץ, ולאחר גילוי מלא של מדיניות המידע: מה נאסף, היכן נשמר, מי ניגש אליו, איך הוא מאובטח ומתי הוא נמחק.`,
+      meaning: `מידע ביומטרי הוא "מפתח" שלא ניתן להחליף אם דלף. לפני שמכניסים טכנולוגיה כזו – לנוכחות, לכניסה למשרד או לאימות – צריך לבחון חלופה פחות פוגענית, לתעד את השיקולים ולנסח מסמך הסכמה ומדיניות שקופים. בתיקון 13 מידע ביומטרי מוגדר כמידע בעל רגישות מיוחדת, ולכן הדרישה רק מתחדדת.`,
+    },
+    en: {
+      cite: `Collective Dispute (National) 7541-04-14 New General Histadrut – Southern Triangle Region v. Kalansua Municipality (published 15 March 2017)`,
+      holding: `The National Labour Court held that requiring employees to clock in with a biometric time clock (fingerprint or similar) infringes their privacy and autonomy. It is permitted only with the employee's informed and free consent, or where the law allows it. The court recognized the employer's management prerogative but found the requirement disproportionate where less intrusive alternatives exist, such as a camera above the clock or a card that stores no biometric data. Consent is valid if given in writing, without pressure, after full disclosure of the data policy: what is collected, where it is stored, who can access it, how it is secured and when it is deleted.`,
+      meaning: `Biometric data is a "key" that cannot be replaced once leaked. Before introducing such technology, for attendance, office access or authentication, consider a less intrusive alternative, document the reasoning and prepare transparent consent and policy documents. Amendment 13 treats biometric data as information of special sensitivity, which only sharpens the requirement.`,
+    },
+    source: {
+      title: `עדכון לקוחות – דיני עבודה, מרץ 2017 (עס"ק 7541-04-14)`,
+      publisher: `Goldfarb Gross Seligman`,
+      date: `20 March 2017`,
+      url: `https://www.goldfarb.com/client-update-labor-law-march-2017/`,
+    },
+  },
+  ppaHmoFine: {
+    scope: 'il',
+    he: {
+      cite: `הרשות להגנת הפרטיות – עיצום כספי על קופת חולים בשל דיווח מאוחר על אירוע אבטחה חמור (21.7.2026)`,
+      holding: `הרשות הטילה עיצום של 256,000 ש"ח על קופת חולים (גוף ציבורי) משום שלא דיווחה לרשות במועד על אירוע אבטחה חמור, כפי שמחייבות תקנות הגנת הפרטיות (אבטחת מידע), התשע"ז-2017. העיצום הוטל על האיחור בדיווח עצמו, בנפרד מהאירוע. לפי הדיווח, זה העיצום הראשון שהרשות הטילה במיוחד בגין הפרה כזו.`,
+      meaning: `הדיווח לרגולטור הוא חובה בפני עצמה, לא נספח לטיפול באירוע. כדאי שנוהל תגובה לאירועים יקבע מראש מי מחליט שאירוע הוא "חמור", מי מדווח ובאיזה לוח זמנים – ושהנוהל ייבדק בתרגיל.`,
+    },
+    en: {
+      cite: `Privacy Protection Authority – administrative fine on a health maintenance organization for late reporting of a severe security incident (21 July 2026)`,
+      holding: `The Authority fined a health maintenance organization (a public body) NIS 256,000 for failing to report a severe security incident to the Authority in time, as the Protection of Privacy (Data Security) Regulations, 2017 require. The fine was for the late notification itself, separate from the incident. According to the report, it is the first fine the Authority has imposed specifically for this failure.`,
+      meaning: `Notifying the regulator is an obligation in its own right, not an afterthought to incident handling. An incident response procedure should set in advance who decides that an incident is "severe", who reports and on what timeline, and it should be tested in an exercise.`,
+    },
+    source: {
+      title: `Israel Issues First-of-Its-Kind Administrative Fine for Failure to Report a Data Security Incident`,
+      publisher: `Pearl Cohen`,
+      date: `30 July 2026 (fine imposed 21 July 2026)`,
+      url: `https://www.pearlcohen.com/israel-issues-first-of-its-kind-administrative-fine-for-failure-to-report-a-data-security-incident/`,
+    },
+  },
+  elector: {
+    scope: 'il',
+    he: {
+      cite: `הרשות להגנת הפרטיות – קביעה סופית בעניין הליכוד ודליפת פנקס הבוחרים מאפליקציית Elector (מכתב מ-27.1.2021)`,
+      holding: `לאחר דליפת פנקס הבוחרים מאפליקציה שהפעילה עבור הליכוד חברת התוכנה Elector, קבעה הרשות שהליכוד הוא בעל המאגר, ולכן הוא אחראי לאבטחתו לפי סעיף 17 לחוק הגנת הפרטיות – גם כשהמידע מוחזק אצל ספק. הרשות דחתה את הטענה שהליכוד הסתמך על הבטחות הספק, משום שתקנה 15 לתקנות אבטחת מידע מחייבת לבחון את סיכוני ההתקשרות עם הספק ולפקח עליו לפני ההתקשרות ובמהלכה, ולא הוצגה ראיה לבחינה או לפיקוח כאלה. אצל הספק נמצאו כשלים חמורים: הרשאות שחשפו את כל המאגר, מדיניות סיסמאות חלשה, משתמשים משותפים, היעדר אימות נוסף והיעדר ניטור. עוד נקבע שמשאבים מוגבלים אינם מפחיתים את החובות.`,
+      meaning: `זו אולי ההחלטה הישראלית החשובה ביותר לכל מי שעובד עם ספקים: האחריות לאבטחה נשארת אצל בעל המאגר. "הספק אמר שהכול מאובטח" אינה הגנה. צריך לתעד את בדיקת הספק לפני ההתקשרות, לקבוע בחוזה דרישות אבטחה ולפקח עליהן לאורך ההתקשרות.`,
+    },
+    en: {
+      cite: `Privacy Protection Authority – final determination on Likud and the voter register leak from the Elector app (letter of 27 January 2021)`,
+      holding: `After the voter register leaked from an app that the software company Elector ran for Likud, the Authority held that Likud was the owner of the database and therefore responsible for its security under section 17 of the Protection of Privacy Law, even though the data was held by a supplier. It rejected Likud's argument that it relied on the supplier's assurances, because Regulation 15 of the Data Security Regulations requires the owner to assess the risks of the supplier relationship and to supervise the supplier before and during the engagement, and no evidence of such assessment or supervision was shown. Serious failures were found at the supplier: permissions that exposed the whole database, a weak password policy, shared accounts, no additional authentication and no monitoring. Limited resources, the Authority added, do not reduce the obligations.`,
+      meaning: `This may be the most important Israeli decision for anyone working with suppliers: responsibility for security stays with the database owner. "The supplier said it was secure" is no defence. Document the supplier review before contracting, set security requirements in the contract and supervise them throughout.`,
+    },
+    source: {
+      title: `מכתב קביעה סופית – מפלגת הליכוד (Elector)`,
+      publisher: `Privacy Protection Authority, Ministry of Justice`,
+      date: `27 January 2021`,
+      url: `https://www.gov.il/BlobFolder/reports/elector/he/LIKUDPARTY.pdf`,
+    },
+  },
+  cyberserve: {
+    scope: 'il',
+    he: {
+      cite: `הרשות להגנת הפרטיות – ממצאי הפרה בעניין חברת האחסון CyberServe (פורסם 2025), בעקבות מתקפת 2021`,
+      holding: `לאחר מתקפת סייבר ב-2021 על חברת אחסון האתרים CyberServe, שבה נחשף מידע רגיש מאוד, קבעה הרשות שהחברה הפרה את דרישות אבטחת המידע: נהלי האבטחה לא עודכנו, האבטחה הפיזית של המערכות לקתה, ביקורות תקופתיות לא הושלמו והעובדים לא הודרכו כראוי. לפי הדיווח, החברה גם סיימה תובענה ייצוגית בפשרה של כ-480,000 ש"ח, והרשות ציינה שההחלטה תשמש בסיס לפעולות פיקוח עתידיות.`,
+      meaning: `ספק תשתית "שקוף" – אחסון, ענן, שירות מנוהל – הוא חלק משרשרת האבטחה של הלקוחות שלו. ארבעת הכשלים שנמצאו (נהלים, אבטחה פיזית, ביקורות והדרכה) הם רשימת בדיקה טובה לשאלון ספקים ולחוזה. אם אתם הספק, זו רשימת המשימות שלכם.`,
+    },
+    en: {
+      cite: `Privacy Protection Authority – findings of violation against the hosting company CyberServe (published 2025), following the 2021 attack`,
+      holding: `After a 2021 cyberattack on the web hosting company CyberServe exposed highly sensitive data, the Authority found that the company had breached data security requirements: security procedures were not kept up to date, physical security of the systems was deficient, periodic audits were not completed and staff were not properly trained. According to the report, the company also settled a class action for about NIS 480,000, and the Authority said the decision would serve as a basis for future oversight.`,
+      meaning: `An "invisible" infrastructure supplier, such as hosting, cloud or a managed service, is part of its customers' security chain. The four failures found (procedures, physical security, audits and training) make a good checklist for a supplier questionnaire and contract. If you are the supplier, it is your to-do list.`,
+    },
+    source: {
+      title: `Israeli Privacy Authority Accuses CyberServe of Violations Amid a Data Breach`,
+      publisher: `Pearl Cohen`,
+      date: `28 May 2025`,
+      url: `https://www.pearlcohen.com/israeli-privacy-authority-accuses-cyberserve-of-violations-amid-a-data-breach/`,
+    },
+  },
+  vardnikov: {
+    scope: 'il',
+    he: {
+      cite: `ע"א 7735/14 ורדניקוב נ' אלוביץ' (28.12.2016); דנ"א 1380/17 נדחה (30.8.2017)`,
+      holding: `בבקשה לאשר תביעה נגזרת בשם בזק נגד הדירקטורים ובעל השליטה, קבע בית המשפט העליון (השופט עמית, בהסכמת השופטים סולברג וברון) שהגיעה העת להכיר רשמית בכלל שיקול הדעת העסקי בדין הישראלי. לפי הכלל, בית המשפט אינו בוחן לגופה החלטה עסקית של דירקטוריון אם התקבלה ללא ניגוד עניינים, בתום לב ועל בסיס מידע מספק. הערעור נדחה, ובקשה לדיון נוסף נדחתה.`,
+      meaning: `ההגנה של כלל שיקול הדעת העסקי שמורה להחלטה "מיודעת". בנושאי סייבר, פרטיות והמשכיות עסקית המשמעות מעשית: הדירקטוריון צריך לקבל מידע מסודר, לשאול שאלות ולתעד את הדיון. בלי פרוטוקול ובלי חומר רקע קשה לטעון שההחלטה התקבלה על בסיס מידע מספק.`,
+    },
+    en: {
+      cite: `Civil Appeal 7735/14 Vardnikov v. Elovitch (28 December 2016); Further Hearing 1380/17 denied (30 August 2017)`,
+      holding: `In an application to approve a derivative claim on behalf of Bezeq against its directors and controlling shareholder, the Israeli Supreme Court (Justice Amit, joined by Justices Solberg and Baron) held that the time had come to formally recognize the business judgment rule in Israeli law. Under the rule, a court does not review the merits of a board's business decision made without a conflict of interest, in good faith and on an informed basis. The appeal was dismissed, and a further hearing was denied.`,
+      meaning: `The business judgment rule protects an "informed" decision. For cyber, privacy and continuity, that is practical: the board needs structured information, needs to ask questions and needs to document the discussion. Without minutes and background material it is hard to argue that a decision was made on an informed basis.`,
+    },
+    source: {
+      title: `דנ"א 1380/17 ורדניקוב נ' אלוביץ' – including the original appeal CA 7735/14`,
+      publisher: `Toledano & Co. (case digest)`,
+      date: `Appeal decided 28 December 2016; further hearing denied 30 August 2017`,
+      url: `https://www.toledano.co.il/%D7%93%D7%A0%D7%90-1380-17-%D7%95%D7%A8%D7%93%D7%A0%D7%99%D7%A7%D7%95%D7%91-%D7%90%D7%99%D7%9C%D7%9F-%D7%A0%D7%92%D7%93-%D7%90%D7%9C%D7%95%D7%91%D7%99%D7%A5-%D7%A9%D7%90%D7%95%D7%9C-%D7%95%D7%90/%D7%A4%D7%A1%D7%99%D7%A7%D7%94-%D7%97%D7%99%D7%A0%D7%9D/`,
+    },
+  },
+  isaCyber: {
+    scope: 'il',
+    he: {
+      cite: `רשות ניירות ערך – עמדה משפטית 105-33 "גילוי בנושא סייבר" (אוקטובר 2018; עודכנה 25.1.2023)`,
+      holding: `רשות ניירות ערך פרסמה עמדה שמפנה את תשומת לב התאגידים המדווחים לסיכוני סייבר ולמקומות שבהם עשוי להידרש גילוי. בינואר 2023, לצד דוח ממצאים מביקורת רוחב בתאגידים מדווחים, עודכנה העמדה: נוסף פרק על גילוי מדיניות ניהול סיכוני הסייבר, נוסף פרק על המומחיות של נושאי משרה ודירקטורים בפיקוח על סיכוני סייבר, הובהר כיצד לבחון את המהותיות של אירוע סייבר לצורך דיווח מיידי, ועודכנה ההגדרה של "מתקפת סייבר".`,
+      meaning: `בחברה ציבורית, סייבר הוא גם שאלת גילוי. כדאי לקבוע מראש מתודולוגיה לבחינת מהותיות של אירוע, מי מחליט על דיווח מיידי ותוך כמה זמן, ומה הדירקטוריון יודע ומסוגל לפקח עליו. גם חברה פרטית שמתכננת גיוס או הנפקה תיבחן לפי הסטנדרט הזה.`,
+    },
+    en: {
+      cite: `Israel Securities Authority – Legal Position 105-33 "Disclosure on Cyber" (October 2018; updated 25 January 2023)`,
+      holding: `The Israel Securities Authority published a position drawing reporting companies' attention to cyber risks and to areas where disclosure may be required. In January 2023, alongside a report of findings from a cross-audit of reporting companies, the position was updated: a section on disclosure of the cyber risk management policy was added, a section on the expertise of officers and directors in overseeing cyber risk was added, guidance was given on assessing the materiality of a cyber incident for immediate reporting, and the definition of "cyber attack" was revised.`,
+      meaning: `For a public company, cyber is also a disclosure question. Set in advance a method for assessing an incident's materiality, who decides on an immediate report and how quickly, and what the board knows and is able to oversee. A private company planning a raise or an IPO will be measured against the same standard.`,
+    },
+    source: {
+      title: `עדכון לקוחות: פרסומים של רשות ניירות ערך בנושא סיכוני סייבר`,
+      publisher: `PwC Israel`,
+      date: `26 January 2023`,
+      url: `https://www.pwc.com/il/he/audit-services/2023/cyber_%E2%80%8B%E2%80%8Brisks_securities_publications.pdf`,
+    },
+  },
   acriRegistry: {
+    scope: 'il',
     he: {
       cite: `בג"ץ 8070/98 האגודה לזכויות האזרח בישראל נ' משרד הפנים (10.5.2004)`,
       holding: `בית המשפט העליון, בשבתו כבג"ץ, דן בחיבור ישיר וקבוע של גופים – ובהם בנקים ורשות השידור – למאגר מרשם האוכלוסין. בדעת רוב (השופטת דורנר) נאסר החיבור הישיר, ונקבע שהעברת מידע צריכה להיעשות בדרך של שאילתה פרטנית, שהתשובה עליה מוגבלת למידע הרלוונטי. השופט גרוניס סבר בדעת מיעוט שאין מניעה לחבר את הבנקים. מועד כניסת האיסור לתוקף נדחה בשישה חודשים כדי לאפשר היערכות טכנולוגית.`,
@@ -38,6 +156,7 @@ export const cases = {
     },
   },
   isakovInbar: {
+    scope: 'il',
     he: {
       cite: `ע"ע (ארצי) 90/08 טלי איסקוב ענבר נ' מדינת ישראל (8.2.2011)`,
       holding: `בית הדין הארצי לעבודה קבע את הכללים לחדירת מעסיק לתיבות דואר אלקטרוני של עובדים. בית הדין הבחין בין תיבה מקצועית, תיבה מעורבת או אישית שהמעסיק מקצה, ותיבה פרטית חיצונית של העובד. כל ניטור צריך לעמוד בעקרונות של לגיטימיות, שקיפות (מדיניות ברורה וידועה מראש), מידתיות (קודם אמצעים פחות פוגעניים), צמידות למטרה והסכמה. הסכמה לעיון בתכתובת אישית צריכה להיות מפורשת, מדעת וחופשית, וקבלה של מדיניות כללית אינה מספיקה. ראיות שהושגו מתכתובת אישית בלי הסכמה נפסלו.`,
@@ -56,6 +175,7 @@ export const cases = {
     },
   },
   schrems2: {
+    scope: 'gdpr',
     he: {
       cite: `בית הדין לצדק של האיחוד האירופי, C‑311/18, Schrems II (16.7.2020)`,
       holding: `בית הדין (בהרכב מורחב) ביטל את החלטת הנציבות בדבר "מגן הפרטיות" (Privacy Shield) להעברת מידע לארה"ב, בין היתר בשל היקף תוכניות המעקב האמריקאיות והיעדר סעד אפקטיבי לנושאי המידע. התניות החוזיות התקניות (SCC) נותרו בתוקף, אך נקבע שרשות פיקוח חייבת להשעות או לאסור העברה כאשר לא ניתן לקיים את התניות במדינת היעד, ולא ניתן להגן על המידע בדרך אחרת.`,
@@ -74,6 +194,7 @@ export const cases = {
     },
   },
   austrianPost: {
+    scope: 'gdpr',
     he: {
       cite: `בית הדין לצדק של האיחוד האירופי, C‑300/21, Österreichische Post (4.5.2023)`,
       holding: `בית הדין קבע שהפרה של ה-GDPR כשלעצמה אינה מזכה בפיצוי לפי סעיף 82: נדרשים הפרה, נזק וקשר סיבתי ביניהם. עם זאת, אין "רף חומרה" מינימלי לנזק לא ממוני, ושיעור הפיצוי נקבע לפי הדין של כל מדינה חברה, בכפוף לעקרונות השקילות והאפקטיביות.`,
@@ -92,6 +213,7 @@ export const cases = {
     },
   },
   xFab: {
+    scope: 'gdpr',
     he: {
       cite: `בית הדין לצדק של האיחוד האירופי, C‑453/21, X-FAB Dresden (9.2.2023)`,
       holding: `בית הדין קבע שאסור להטיל על ממונה הגנת המידע (DPO) משימות שעלולות לפגוע בתפקידו, ושממונה אינו יכול להיות מי שקובע את המטרות והאמצעים של עיבוד המידע. השאלה אם קיים ניגוד עניינים נבחנת לגופו של עניין, בהתחשב בכל הנסיבות ובמבנה הארגוני. עוד נקבע שמדינה חברה רשאית לקבוע הגנה רחבה יותר מפני פיטורי הממונה, כל עוד היא אינה פוגעת במטרות ה-GDPR.`,
@@ -110,6 +232,7 @@ export const cases = {
     },
   },
   nvsc: {
+    scope: 'gdpr',
     he: {
       cite: `בית הדין לצדק של האיחוד האירופי, C‑683/21, Nacionalinis visuomenės sveikatos centras, ו-C‑807/21, Deutsche Wohnen (5.12.2023)`,
       holding: `בשני פסקי דין מאותו יום קבע בית הדין שקנס לפי ה-GDPR מחייב הפרה שנעשתה בכוונה או ברשלנות, אך אין צורך שההנהלה עצמה ביצעה אותה – די בכך שפעלו נציגי הארגון או מי שפעל מטעמו. עוד נקבע שאחראי (controller) יכול להיקנס גם בגין עיבוד שביצע מעבד (processor) מטעמו, במסגרת הסמכות שניתנה לו; ששליטה משותפת אינה מחייבת הסכם פורמלי; ושבחברה שהיא חלק מקבוצה, הקנס מחושב לפי מחזור ההכנסות של הקבוצה כולה.`,
@@ -128,6 +251,7 @@ export const cases = {
     },
   },
   caremark: {
+    scope: 'delaware',
     he: {
       cite: `In re Caremark International Inc. Derivative Litigation, 698 A.2d 959 (Del. Ch. 1996), 25.9.1996`,
       holding: `בית המשפט לענייני חברות בדלאוור (הצ'נסלור ויליאם אלן) קבע שהדירקטורים חייבים לעשות מאמץ בתום לב כדי לוודא שקיימת בחברה מערכת סבירה של מידע ודיווח. אחריות אישית תוטל רק בשל כשל מתמשך או שיטתי בפיקוח – למשל היעדר מוחלט של ניסיון להקים מערכת כזו.`,
@@ -146,6 +270,7 @@ export const cases = {
     },
   },
   marchand: {
+    scope: 'delaware',
     he: {
       cite: `Marchand v. Barnhill, בית המשפט העליון של דלאוור (18.6.2019)`,
       holding: `לאחר התפרצות ליסטריה במפעלי Blue Bell, יצרנית גלידה בעלת מוצר עיקרי אחד, שבה מתו שלושה בני אדם, ביטל בית המשפט העליון של דלאוור את דחיית תביעת הפיקוח נגד הדירקטורים. נטען שלדירקטוריון לא היו ועדה, תהליך או נוהל לקבלת דיווחים על בטיחות המזון. בית המשפט קבע שהדירקטוריון חייב לעשות מאמץ בתום לב להקים מערכת סבירה לפיקוח ולדיווח ברמת הדירקטוריון על סיכוני ציות שהם קריטיים לעסק ("mission critical"), תוך מרחב רחב להתאים את המערכת לחברה.`,
@@ -164,6 +289,7 @@ export const cases = {
     },
   },
   boeing: {
+    scope: 'delaware',
     he: {
       cite: `In re The Boeing Company Derivative Litigation, בית המשפט לענייני חברות בדלאוור (7.9.2021)`,
       holding: `בעקבות התרסקויות מטוסי ה-737 MAX דחתה סגנית הצ'נסלור זורן את הבקשה לסלק על הסף את תביעת הפיקוח נגד הדירקטורים. נקבע שקיימת אפשרות ממשית לאחריות של רוב הדירקטורים, משום שלכאורה לא הוקמה מערכת דיווח ובקרה לבטיחות המטוסים: ועדת הביקורת התמקדה בסיכון פיננסי, אף ועדה לא הייתה אחראית ישירות לבטיחות, ולא היה דיווח סדיר על בטיחות לדירקטוריון.`,
@@ -182,6 +308,7 @@ export const cases = {
     },
   },
   solarwindsBoard: {
+    scope: 'delaware',
     he: {
       cite: `Construction Industry Laborers Pension Fund v. Bingle (SolarWinds), בית המשפט לענייני חברות בדלאוור (6.9.2022), אושר בבית המשפט העליון של דלאוור (17.5.2023)`,
       holding: `לאחר מתקפת שרשרת האספקה על SolarWinds נדחתה תביעה נגזרת נגד הדירקטורים בשלב המקדמי. סגן הצ'נסלור גלאסקוק תיאר את הסייבר כסיכון "mission critical" לספקים מקוונים, אך קבע שהתובעים לא הראו עובדות ספציפיות לכך שרוב הדירקטורים פעלו בחוסר תום לב; פיקוח לקוי או מערכת דיווח חלשה אינם מוכיחים כשלעצמם חוסר תום לב. בית המשפט העליון של דלאוור אישר את פסק הדין.`,
@@ -200,6 +327,7 @@ export const cases = {
     },
   },
   secSolarwinds: {
+    scope: 'sec',
     he: {
       cite: `SEC v. SolarWinds Corp. and Timothy G. Brown, בית המשפט הפדרלי במחוז הדרומי של ניו יורק (החלטה מ-18.7.2024; התביעה נמחקה בנובמבר 2025)`,
       holding: `באוקטובר 2023 הגישה רשות ניירות הערך האמריקאית תביעה נגד SolarWinds ונגד מנהל אבטחת המידע שלה (CISO) באופן אישי, בטענה שהציגו למשקיעים תמונה מוגזמת של פרקטיקות האבטחה. ביולי 2024 מחק השופט אנגלמאייר את רוב הטענות, ובהן טענות על הודעות לעיתונות ופוסטים ("puffery") ועל הגילוי לאחר האירוע; נותרו רק טענות על הצהרת האבטחה (Security Statement) בנושא בקרות גישה וסיסמאות. בנובמבר 2025 הסכימה הרשות למחוק את יתרת התביעה.`,
@@ -218,6 +346,7 @@ export const cases = {
     },
   },
   benHamo: {
+    scope: 'il',
     he: {
       cite: `רע"א 5860/16 Facebook Inc. נ' אוהד בן חמו (31.5.2018)`,
       holding: `בית המשפט העליון (בהרכב בראשות הנשיאה חיות) קבע שתנאי השימוש של פייסבוק הם חוזה אחיד, ושתניית השיפוט הייחודי לבתי המשפט בקליפורניה היא תניה מקפחת – בין היתר בשל פערי הכוחות בין הצדדים – ולכן התביעה הייצוגית תתברר בישראל. לעומת זאת, תניית ברירת הדין, שלפיה יחול הדין של קליפורניה, נותרה בתוקף.`,
@@ -241,7 +370,10 @@ type CaseKey = keyof typeof cases;
 
 interface Enrichment {
   quote?: string;
+  /** Israeli decisions first; foreign ones only where they directly affect Israeli clients. */
   cases: CaseKey[];
+  /** Shown when there is no Israeli decision yet on the article's topic. */
+  noIsraeli?: { he: string; en: string };
   /** One line added to the executive summary, pointing to the key decision. */
   summary: { he: string; en: string };
 }
@@ -250,108 +382,128 @@ interface Enrichment {
 export const enrichments: Record<string, Enrichment> = {
   'privacy-law-amendment-13': {
     quote: 'brandeis-olmstead',
-    cases: ['acriRegistry', 'isakovInbar'],
+    cases: ['acriRegistry', 'kalansua', 'ppaHmoFine'],
     summary: {
-      he: `הפסיקה הישראלית קבעה מזמן את העקרונות שתיקון 13 מחדד: גישה למאגר רק לפי צורך ומטרה (בג"ץ 8070/98), ושקיפות, מידתיות והסכמה בניטור (ע"ע 90/08).`,
-      en: `Israeli case law set out long ago the principles that Amendment 13 sharpens: access to a database only by need and purpose (HCJ 8070/98), and transparency, proportionality and consent in monitoring (Labour Appeal 90/08).`,
+      he: `העקרונות שתיקון 13 מחדד כבר נקבעו בישראל: גישה למאגר רק לפי צורך (בג"ץ 8070/98), הסכמה מדעת למידע ביומטרי (עס"ק 7541-04-14), ועיצום ראשון על דיווח מאוחר על אירוע אבטחה (2026).`,
+      en: `The principles Amendment 13 sharpens are already established in Israel: database access only by need (HCJ 8070/98), informed consent for biometric data (Collective Dispute 7541-04-14), and a first fine for late incident reporting (2026).`,
     },
   },
   'gdpr-vs-israeli-privacy-law': {
-    cases: ['schrems2', 'austrianPost'],
+    cases: ['isakovInbar', 'schrems2', 'austrianPost'],
     summary: {
-      he: `שני פסקי דין של בית הדין האירופי משפיעים ישירות על חברות ישראליות: Schrems II על העברות מידע, ו-Österreichische Post על חשיפה לתביעות פיצוי.`,
-      en: `Two CJEU judgments directly affect Israeli companies: Schrems II on data transfers, and Österreichische Post on exposure to compensation claims.`,
+      he: `דרישת ההסכמה המפורשת והמדעת בפסיקה הישראלית (איסקוב ענבר) קרובה לסטנדרט של ה-GDPR. לחברות שה-GDPR חל עליהן, Schrems II ו-Österreichische Post משפיעים ישירות על העברות מידע ועל חשיפה לתביעות.`,
+      en: `The explicit, informed consent required by Israeli case law (Isakov Inbar) is close to the GDPR standard. For companies the GDPR applies to, Schrems II and Österreichische Post directly affect data transfers and claims exposure.`,
     },
   },
   'dpo-role-governance': {
-    cases: ['xFab'],
+    cases: ['ppaHmoFine', 'xFab'],
+    noIsraeli: {
+      he: `תפקיד הממונה על הגנת הפרטיות נוסף לחוק בתיקון 13, שנכנס לתוקף באוגוסט 2025, ועדיין לא מצאנו פסיקה ישראלית שמפרשת אותו. עד שתהיה, המקורות המנחים הם החוק, חוות הדעת של הרשות להגנת הפרטיות והחלטות האכיפה שלה.`,
+      en: `The data protection officer role was added to the law by Amendment 13, in force since August 2025, and we have not yet found Israeli case law interpreting it. Until there is, the guiding sources are the law, the Privacy Protection Authority's opinion and its enforcement decisions.`,
+    },
     summary: {
-      he: `בית הדין האירופי קבע (X-FAB, 2023) שממונה אינו יכול לקבוע את מטרות העיבוד ואמצעיו – מבחן מעשי לניגוד עניינים גם בישראל.`,
-      en: `The CJEU held (X-FAB, 2023) that a DPO cannot determine the purposes and means of processing, a practical conflict-of-interest test that is useful in Israel too.`,
+      he: `עדיין אין פסיקה ישראלית על תפקיד הממונה. לחברות שה-GDPR חל עליהן, X-FAB (2023) קובע שממונה אינו יכול לקבוע את מטרות העיבוד ואמצעיו.`,
+      en: `There is no Israeli case law on the DPO role yet. For companies the GDPR applies to, X-FAB (2023) holds that a DPO cannot determine the purposes and means of processing.`,
     },
   },
   'privacy-governance-program': {
     quote: 'buffett-reputation',
-    cases: ['isakovInbar', 'austrianPost'],
+    cases: ['isakovInbar', 'kalansua'],
     summary: {
-      he: `הלכת איסקוב ענבר מראה שבלי מדיניות, הודעה והסכמה מתועדות הארגון עלול לאבד את היכולת להשתמש במידע שבידיו.`,
-      en: `The Isakov Inbar ruling shows that without a documented policy, notice and consent, an organization may lose the ability to use information it holds.`,
+      he: `בתי הדין לעבודה קבעו שבלי מדיניות, הודעה והסכמה מתועדות הארגון עלול לאבד את היכולת להשתמש במידע שבידיו (איסקוב ענבר) ואף לא להפעיל טכנולוגיה שכבר רכש (שעון ביומטרי).`,
+      en: `The labour courts have held that without a documented policy, notice and consent an organization may lose the ability to use information it holds (Isakov Inbar), or even to deploy technology it has already bought (biometric clock).`,
     },
   },
   'data-processing-agreements': {
     quote: 'reagan-verify',
-    cases: ['nvsc'],
+    cases: ['elector', 'cyberserve', 'nvsc'],
     summary: {
-      he: `בית הדין האירופי קבע (2023) שאחראי יכול להיקנס גם בגין עיבוד שביצע מעבד מטעמו – ההסכם אינו מעביר את האחריות.`,
-      en: `The CJEU held (2023) that a controller can be fined for processing carried out by its processor: the agreement does not transfer responsibility.`,
+      he: `הרשות להגנת הפרטיות קבעה (עניין Elector, 2021) שבעל המאגר אחראי לאבטחה גם כשהמידע אצל הספק, ושהסתמכות על הבטחות הספק בלי בדיקה ופיקוח אינה מספיקה.`,
+      en: `The Privacy Protection Authority held (Elector, 2021) that the database owner is responsible for security even when a supplier holds the data, and that relying on the supplier's assurances without review and supervision is not enough.`,
     },
   },
   'cyber-risk-board-responsibility': {
     quote: 'mueller-two-types',
-    cases: ['caremark', 'marchand', 'solarwindsBoard'],
+    cases: ['vardnikov', 'isaCyber', 'marchand', 'solarwindsBoard'],
     summary: {
-      he: `פסיקת דלאוור – Caremark, Marchand ו-SolarWinds – מנסחת את מבחן הפיקוח: האם הדירקטוריון הקים מנגנון דיווח על סיכונים קריטיים, והאם פעל לפיו.`,
-      en: `Delaware case law (Caremark, Marchand and SolarWinds) frames the oversight test: did the board set up reporting on mission-critical risks, and did it act on it.`,
+      he: `בישראל, הגנת כלל שיקול הדעת העסקי שמורה להחלטה מיודעת (ורדניקוב נ' אלוביץ'), ורשות ניירות ערך מצפה לגילוי על פיקוח הדירקטוריון על סייבר. בחברות שהתאגדו בדלאוור חלה גם הלכת Marchand.`,
+      en: `In Israel, the business judgment rule protects only an informed decision (Vardnikov v. Elovitch), and the Securities Authority expects disclosure on board oversight of cyber. In Delaware-incorporated companies, Marchand applies too.`,
     },
   },
   'ciso-vs-dpo': {
     quote: 'schneier-process',
-    cases: ['xFab', 'secSolarwinds'],
+    cases: ['ppaHmoFine', 'isaCyber', 'xFab', 'secSolarwinds'],
     summary: {
-      he: `שני תיקים מדגישים את הסיכון האישי בתפקידים האלה: X-FAB בנושא ניגוד עניינים של הממונה, ו-SEC נגד SolarWinds וה-CISO שלה.`,
-      en: `Two cases highlight the personal risk in these roles: X-FAB on DPO conflicts of interest, and the SEC's case against SolarWinds and its CISO.`,
+      he: `בישראל, העיצום על דיווח מאוחר (2026) ועמדת רשות ניירות ערך מחייבים להגדיר מי מחליט ומי מדווח באירוע. בחברות שה-GDPR חל עליהן או שנסחרות בארה"ב, X-FAB ותיק ה-SEC נגד SolarWinds מוסיפים סיכון אישי.`,
+      en: `In Israel, the late-reporting fine (2026) and the Securities Authority's position require clarity on who decides and who reports in an incident. For companies under the GDPR or listed in the U.S., X-FAB and the SEC's SolarWinds case add personal risk.`,
     },
   },
   'grc-enterprise-risk-management': {
     quote: 'buffett-tide',
-    cases: ['marchand', 'boeing'],
+    cases: ['vardnikov', 'marchand', 'boeing'],
     summary: {
-      he: `Marchand ו-Boeing מלמדים שמסגרת ניהול סיכונים שאינה מכסה את הסיכונים הקריטיים לעסק אינה מגינה על ההנהלה.`,
-      en: `Marchand and Boeing show that a risk management framework that misses the risks critical to the business does not protect leadership.`,
+      he: `כלל שיקול הדעת העסקי בישראל מגן רק על החלטות מיודעות – ולכן מסגרת GRC שמביאה מידע להנהלה היא גם הגנה משפטית. בחברות שהתאגדו בדלאוור, Marchand ו-Boeing מחדדים זאת.`,
+      en: `Israel's business judgment rule protects only informed decisions, so a GRC framework that brings information to leadership is also legal protection. In Delaware-incorporated companies, Marchand and Boeing sharpen the point.`,
     },
   },
   'business-continuity-disaster-recovery': {
     quote: 'eisenhower-planning',
-    cases: ['marchand'],
+    cases: ['ppaHmoFine', 'isaCyber'],
     summary: {
-      he: `כאשר זמינות המערכות היא לב העסק, המשכיות עסקית היא סיכון "mission critical" במובן של הלכת Marchand – ונושא לדירקטוריון.`,
-      en: `Where system availability is the heart of the business, continuity is a "mission-critical" risk in the sense of Marchand, and a board matter.`,
+      he: `העיצום הראשון על דיווח מאוחר על אירוע אבטחה (2026) ועמדת רשות ניירות ערך לגבי דיווח מיידי מראים שתוכנית המשכיות צריכה לכלול גם את מסלול הדיווח.`,
+      en: `The first fine for late incident reporting (2026) and the Securities Authority's position on immediate reports show that a continuity plan must include the reporting path too.`,
     },
   },
   'third-party-supplier-risk': {
     quote: 'chambers-hacked',
-    cases: ['nvsc', 'solarwindsBoard'],
+    cases: ['elector', 'cyberserve', 'nvsc', 'solarwindsBoard'],
     summary: {
-      he: `האחריות למעשי הספק נשארת בארגון (C‑683/21), ומתקפת SolarWinds הראתה כיצד ספק אחד הופך לסיכון של אלפי לקוחות.`,
-      en: `Responsibility for the supplier's acts stays with the organization (C‑683/21), and the SolarWinds attack showed how one supplier becomes a risk for thousands of customers.`,
+      he: `בישראל נקבע שהאחריות לאבטחה נשארת אצל בעל המאגר גם כשהמידע אצל הספק (Elector, 2021), וספק אחסון נמצא מפר את דרישות האבטחה (CyberServe, 2025).`,
+      en: `In Israel, responsibility for security stays with the database owner even when a supplier holds the data (Elector, 2021), and a hosting supplier was found in breach of security requirements (CyberServe, 2025).`,
     },
   },
   'saas-technology-agreements': {
     quote: 'andreessen-software',
-    cases: ['benHamo'],
+    cases: ['benHamo', 'cyberserve'],
     summary: {
-      he: `בית המשפט העליון קבע (פייסבוק נ' בן חמו, 2018) שתניית שיפוט זר בתנאי שימוש סטנדרטיים יכולה להיפסל כתניה מקפחת.`,
-      en: `The Supreme Court held (Facebook v. Ben Hamo, 2018) that a foreign jurisdiction clause in standard terms of use can be struck down as unfair.`,
+      he: `בית המשפט העליון קבע (פייסבוק נ' בן חמו, 2018) שתניית שיפוט זר בתנאי שימוש סטנדרטיים יכולה להיפסל כתניה מקפחת. עניין CyberServe מראה שספק אחסון חשוף גם לרגולטור וגם לתובענה ייצוגית.`,
+      en: `The Supreme Court held (Facebook v. Ben Hamo, 2018) that a foreign jurisdiction clause in standard terms can be struck down as unfair. CyberServe shows that a hosting supplier is exposed to both the regulator and a class action.`,
     },
   },
   'board-risk-reporting-kpi-kri': {
     quote: 'brandeis-sunlight',
-    cases: ['caremark', 'boeing'],
+    cases: ['vardnikov', 'isaCyber', 'caremark', 'boeing'],
     summary: {
-      he: `Caremark ו-Boeing ממחישים שהשאלה אינה רק מה קרה, אלא אם הדירקטוריון קיבל דיווח סדיר על הסיכונים המהותיים.`,
-      en: `Caremark and Boeing illustrate that the question is not only what happened, but whether the board received regular reporting on material risks.`,
+      he: `בישראל, החלטה "מיודעת" היא תנאי להגנת כלל שיקול הדעת העסקי (ורדניקוב נ' אלוביץ'), ורשות ניירות ערך מצפה לגילוי על מומחיות הדירקטוריון בפיקוח על סייבר. דיווח סדיר הוא הבסיס לשניהם.`,
+      en: `In Israel, an "informed" decision is a condition of the business judgment rule (Vardnikov v. Elovitch), and the Securities Authority expects disclosure on the board's expertise in overseeing cyber. Regular reporting underpins both.`,
     },
   },
 };
 
 const text = {
   he: {
-    title: `פסיקה ומקרים מנחים`,
-    intro: `ההחלטות הבאות ממחישות כיצד בתי המשפט בוחנים את הנושאים שבמאמר. פסיקה זרה אינה מחייבת בישראל, אך היא משקפת מגמות שמשפיעות על לקוחות, משקיעים ורגולטורים, ולעיתים גם על הפרשנות בבתי המשפט כאן. התיאור תמציתי; לפני הסתמכות יש לקרוא את פסק הדין המלא.`,
+    il: `פסיקה והחלטות בישראל`,
+    ilIntro: `ההחלטות הבאות הן של בתי משפט ורגולטורים בישראל, ולכן הן רלוונטיות ישירות לחברות פרטיות וציבוריות שפועלות כאן. התיאור תמציתי; לפני הסתמכות יש לקרוא את ההחלטה המלאה.`,
+    foreign: `השפעה על חברות ישראליות: פסיקה מחו"ל`,
+    foreignIntro: `פסיקה זרה אינה מחייבת בתי משפט בישראל. ההחלטות הבאות מובאות רק משום שהן חלות ישירות על חלק מהלקוחות הישראליים, במצבים שמפורטים לצד כל אחת. במקרים אחרים הן יכולות לשמש לכל היותר השראה.`,
+    appliesWhen: `מתי זה חל על חברה ישראלית`,
+    impact: {
+      gdpr: `כשה-GDPR חל על החברה: יש לה סניף באיחוד האירופי, היא מציעה טובין או שירותים לאנשים באיחוד או עוקבת אחר התנהגותם שם, או שהיא מעבדת מידע עבור לקוח אירופי שמחייב אותה בתנאי ה-GDPR. פסיקת בית הדין האירופי מחייבת בפרשנות ה-GDPR.`,
+      delaware: `כשהחברה התאגדה בדלאוור – מבנה נפוץ בחברות הייטק ישראליות ובחברות עם משקיעים אמריקאים. חובות הדירקטורים בחברה כזו נקבעות לפי דין דלאוור. על חברה שהתאגדה בישראל חל חוק החברות הישראלי, ולא פסיקה זו.`,
+      sec: `כשניירות הערך של החברה נסחרים בארצות הברית (למשל בנאסד"ק) – אז היא ונושאי המשרה בה כפופים לדיני ניירות הערך האמריקאיים ולאכיפת ה-SEC.`,
+    },
   },
   en: {
-    title: `Case law and key decisions`,
-    intro: `The decisions below show how courts approach the issues in this article. Foreign decisions are not binding in Israel, but they reflect trends that affect customers, investors and regulators, and sometimes interpretation by Israeli courts too. The descriptions are brief; read the full judgment before relying on it.`,
+    il: `Israeli case law and decisions`,
+    ilIntro: `The following decisions are by Israeli courts and regulators, so they apply directly to private and public companies operating here. The descriptions are brief; read the full decision before relying on it.`,
+    foreign: `Impact on Israeli companies: foreign decisions`,
+    foreignIntro: `Foreign decisions do not bind Israeli courts. The decisions below are included only because they apply directly to some Israeli clients, in the circumstances stated for each. Otherwise they are at most persuasive.`,
+    appliesWhen: `When this applies to an Israeli company`,
+    impact: {
+      gdpr: `When the GDPR applies to the company: it has an establishment in the EU, offers goods or services to people in the EU or monitors their behaviour there, or processes data for a European customer that binds it to GDPR terms. CJEU rulings are binding on the interpretation of the GDPR.`,
+      delaware: `When the company is incorporated in Delaware, a common structure for Israeli tech companies and companies with U.S. investors. Directors' duties in such a company are governed by Delaware law. A company incorporated in Israel is governed by the Israeli Companies Law, not by these decisions.`,
+      sec: `When the company's securities are traded in the United States (for example on Nasdaq): the company and its officers are then subject to U.S. securities law and SEC enforcement.`,
+    },
   },
 };
 
@@ -360,26 +512,42 @@ function quoteSource(id: string): ArticleSource {
   return { title: `${q.speaker.en}: ${q.source.title}`, publisher: q.source.publisher, date: q.source.date, url: q.source.url };
 }
 
-/** Adds the epigraph quote, a case-law section before the conclusion, a summary line and the sources. */
+function caseBlocks(k: CaseKey, locale: 'he' | 'en'): ArticleBlock[] {
+  const c = cases[k];
+  const t = c[locale];
+  const blocks: ArticleBlock[] = [{ type: 'h3', text: t.cite }];
+  if (c.scope !== 'il') blocks.push({ type: 'p', text: `${text[locale].appliesWhen}: ${text[locale].impact[c.scope]}` });
+  blocks.push({ type: 'p', text: t.holding }, { type: 'note', kind: 'opinion', text: t.meaning });
+  return blocks;
+}
+
+/**
+ * Adds the epigraph quote, the case-law sections before the conclusion (Israeli first, then foreign decisions
+ * that directly affect Israeli companies), a summary line and the sources.
+ */
 export function enrich(def: ArticleDefinition): ArticleDefinition {
   const e = enrichments[def.meta.slug];
   if (!e) throw new Error(`No case-law enrichment for article ${def.meta.slug}`);
   // The article's original sources keep their own check date (sourcesCheckedAt); the sources added here carry theirs.
   const out = { ...def, meta: { ...def.meta, updatedAt: CHECKED } };
   const checkedNote = (src: ArticleSource): ArticleSource => ({ ...src, date: `${src.date} · checked ${CHECKED}` });
+  const il = e.cases.filter((k) => cases[k].scope === 'il');
+  const foreign = e.cases.filter((k) => cases[k].scope !== 'il');
   for (const locale of ['he', 'en'] as const) {
     const a = def[locale];
+    const t = text[locale];
     const section: ArticleBlock[] = [
-      { type: 'h2', id: 'case-law', text: text[locale].title },
-      { type: 'p', text: text[locale].intro },
-      ...e.cases.flatMap((k): ArticleBlock[] => {
-        const c = cases[k][locale];
-        return [
-          { type: 'h3', text: c.cite },
-          { type: 'p', text: c.holding },
-          { type: 'note', kind: 'opinion', text: c.meaning },
-        ];
-      }),
+      { type: 'h2', id: 'case-law', text: t.il },
+      { type: 'p', text: t.ilIntro },
+      ...(e.noIsraeli ? [{ type: 'p', text: e.noIsraeli[locale] } as ArticleBlock] : []),
+      ...il.flatMap((k) => caseBlocks(k, locale)),
+      ...(foreign.length
+        ? [
+            { type: 'h2', id: 'foreign-case-law', text: t.foreign } as ArticleBlock,
+            { type: 'p', text: t.foreignIntro } as ArticleBlock,
+            ...foreign.flatMap((k) => caseBlocks(k, locale)),
+          ]
+        : []),
     ];
     const ci = a.body.findIndex((b) => b.type === 'h2' && b.id === 'conclusion');
     const body = [...a.body.slice(0, ci), ...section, ...a.body.slice(ci)];
